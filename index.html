@@ -150,7 +150,23 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust{background:radial-gradient(700px 420px at 15% 20%,rgba(201,150,46,.2),transparent 60%),linear-gradient(150deg,#4a0e19,#2a060c);color:var(--cream);overflow:hidden}
 .bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
 .bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
-.bust-visual{display:grid;gap:14px;min-width:0}
+.work-show{display:grid;gap:12px;min-width:0}
+.work-main{margin:0;position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#e9e2d6;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.work-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:workIn .6s ease}
+@keyframes workIn{from{opacity:.35}}
+.work-main figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:.78rem;color:#3a2a22;background:rgba(255,250,241,.92);padding:.35rem .75rem;border-radius:999px}
+.work-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.work-thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
+.work-thumbs button:hover{opacity:1}
+.work-thumbs button[aria-pressed="true"]{border-color:var(--gold-lt);opacity:1}
+.work-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.modal-art{position:relative}
+.modal-art .art img{object-fit:contain}
+.m-thumbs{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.m-thumbs button{width:54px;height:54px;padding:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#fff;opacity:.75;cursor:pointer}
+.m-thumbs button[aria-pressed="true"]{border-color:var(--gold);opacity:1}
+.m-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media (max-width:640px){.work-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .bust-real{margin:0;position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
 .bust-real img{width:100%;height:auto;display:block}
 .ex-chip{position:absolute;left:12px;bottom:12px;z-index:3;font-size:.72rem;background:rgba(255,250,241,.92);color:#3a2a22;padding:.3rem .65rem;border-radius:999px}
@@ -217,7 +233,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
 .pcard{border-radius:24px;background:#fffaf1;border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
 .pcard:hover{box-shadow:0 36px 60px -30px rgba(107,20,36,.5)}
-.pcard .art{aspect-ratio:1/0.92;cursor:pointer}
+.pcard .art{aspect-ratio:4/5;cursor:pointer}
 .ptag{position:absolute;left:14px;top:14px;z-index:2;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,250,241,.88);color:var(--maroon);padding:.32rem .7rem;border-radius:999px;backdrop-filter:blur(6px)}
 .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pbody h3{font-size:1.22rem;color:var(--maroon)}
@@ -494,9 +510,9 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 <section class="sec bust" id="custom-3d" aria-labelledby="bust-title">
   <div class="wrap bust-grid">
-    <div class="bust-visual">
-      <figure class="bust-real tilt"><img src="images/fig-couple-2.jpg" alt="Example of a full-colour 3D-printed couple figurine on a round base, next to a lemon for scale" width="1000" height="750" loading="lazy"><span class="ex-chip">Example photo · real 3D-printed figurine</span></figure>
-      <div class="bust-photo bust-line" id="bustLine" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes, with a rotatable sample 3D scan"></div>
+    <div class="work-show">
+      <figure class="work-main" id="workMain"></figure>
+      <div class="work-thumbs" id="workThumbs" role="group" aria-label="Choose a photo of our work"></div>
     </div>
     <div class="bust-copy">
       <p class="eyebrow">New · Personalized 3D miniatures</p>
@@ -727,7 +743,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
         </ul>
       </div>
     </div>
-    <details class="credits"><summary>Photo &amp; 3D credits</summary><p>Product photos from Wikimedia Commons (resized and cropped) and a sample 3D head scan, used under the licences listed.</p><ul id="credits"></ul></details>
+    <details class="credits"><summary>Photo credits</summary><p>3D figurine photos are our own work. Handicraft photos are from Wikimedia Commons, resized and cropped, used under the licences listed.</p><ul id="credits"></ul></details>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> <span data-store-name>Kalaa Virasat</span>. All rights reserved.</span><span>Handcrafted heritage · Delivered across India</span></div>
   </div>
 </footer>
@@ -772,7 +788,7 @@ const CONFIG = {
    Products without img show their illustrated render. */
 
 const CATS = [
-  {id:"3d-models",    name:"Custom 3D Models",             img:"images/fig-couple-1.jpg", motif:"fig-couple", pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"}},
+  {id:"3d-models",    name:"Custom 3D Models",             img:"images/3d/couple-traditional.jpg", pos:"50% 28%", motif:"fig-couple", pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"}},
   {id:"traditional", name:"Traditional Indian Gifts",     img:"images/diya.jpg", motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
   {id:"rajasthani",   name:"Rajasthani Handicrafts",       img:"images/kathputli.jpg", motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
   {id:"spiritual",    name:"Spiritual & Religious Gifts",  img:"images/brasslamp.jpg", motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
@@ -786,39 +802,37 @@ const CATS = [
 ];
 
 /* Sample catalogue: replace names, prices and details with your real stock. */
-/* Custom 3D busts are shown as illustrations until you add photos of your own work (set img: "images/your-bust.jpg"). */
-const BUST_PAL = {24:["#8a4b3c","#c98d64"],20:["#d99aa0","#d9a07a"],16:["#26222a","#c98d64"],12:["#d9455f","#b97a55"],8:["#e98a3a","#a86b48"]};
-const BUST = (size, desc) => ({
-  id:`bust-${size}`, name:`Custom 3D Model Bust – ${size} inch`, short:`3D Bust · ${size} in`, cats:["3d-models","personalized"], price:null,
-  motif:"bust", pal:{b1:"#f4ece0",b2:"#d3c0a2",c:BUST_PAL[size][0],k:BUST_PAL[size][1]}, desc,
-  specs:[["Height",`${size} inch, with base`],["Made from","Your clear photos"],["Base","Black stand, name on request"],["Price","Shared on WhatsApp"]]
-});
+/* Personalized 3D figurines: photos of our own work in images/3d/. The first photo in "gallery" is the main one. */
+const FIG = o => ({price:null, pal:{b1:"#efe9e1",b2:"#cfc6b8"}, pos:"50% 30%", ...o, img:`images/3d/${o.gallery[0]}.jpg`});
 const PRODUCTS = [
-  {id:"3d-couple", name:"Custom 3D Couple Figurine", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, img:"images/fig-couple-1.jpg", example:true, motif:"fig-couple",
-   pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"},
-   desc:"The two of you as a full-body 3D figurine, made from your photos, in your own outfits and pose, on a clear acrylic base. A gift for weddings, anniversaries and Valentine's Day.",
-   specs:[["Type","Full-body couple figurine"],["Made from","Clear photos of both"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
-  {id:"3d-family", name:"Custom 3D Family Figurine", short:"3D Family", cats:["3d-models","personalized"], price:null, motif:"fig-family",
-   pal:{b1:"#f3ede4",b2:"#cfc3b0"},
+  FIG({id:"3d-couple", name:"Couple Figurine – Traditional Outfits", short:"Couple Figurine", cats:["3d-models","wedding","personalized"],
+   gallery:["couple-traditional","couple-traditional-back","couple-punjabi","couple-wedding"],
+   desc:"The two of you as a full-body, hand-painted 3D figurine in your own outfits, from the turban and dupatta to the chooda and jewellery. Made from your photos, on a clear acrylic base.",
+   specs:[["Type","Full-body couple figurine"],["Made from","Clear photos of both (front and side)"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]}),
+  FIG({id:"3d-couple-western", name:"Couple Figurine – Western Look", short:"Couple · Western", cats:["3d-models","personalized"],
+   gallery:["couple-white-blue","couple-modern","couple-pink","couple-saree"],
+   desc:"Your favourite couple photo turned into a 3D figurine: the outfits, the pose, even the sunglasses. A gift for anniversaries, birthdays and Valentine's Day.",
+   specs:[["Type","Full-body couple figurine"],["Made from","Clear photos of both (front and side)"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]}),
+  FIG({id:"3d-family", name:"Family Figurine", short:"Family Figurine", cats:["3d-models","personalized"],
+   gallery:["family-four","family-baby","family-mother"],
    desc:"Parents, children and grandparents together as one full-body 3D figurine, babies in arms included. A keepsake for the family home.",
-   specs:[["Type","Full-body family figurine"],["Made from","Clear photos of each person"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
-  {id:"3d-solo", name:"Custom 3D Solo Figurine", short:"3D Solo", cats:["3d-models","personalized"], price:null, motif:"fig-solo",
-   pal:{b1:"#eceae6",b2:"#bdb8b0"},
+   specs:[["Type","Full-body family figurine"],["Made from","Clear photos of each person"],["Base","Acrylic or round display base, name on request"],["Size & price","Shared on WhatsApp"]]}),
+  FIG({id:"3d-solo", name:"Solo Figurine", short:"Solo Figurine", cats:["3d-models","personalized"],
+   gallery:["solo-yellow","solo-white"],
    desc:"A full-body 3D figurine of you or a loved one, copied from your favourite photo: outfit, hairstyle and pose. A birthday surprise they will keep for years.",
-   specs:[["Type","Full-body solo figurine"],["Made from","1–3 clear photos"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
-  {id:"3d-tribute", name:"Memorial Tribute Statue in LED Glass Case", short:"Tribute Statue", cats:["3d-models","personalized"], price:null, motif:"memorial",
-   pal:{b1:"#3a0a12",b2:"#1a0508"},
-   desc:"A lifelike statue of a loved one, set in a lit glass case with a flower garland and a Hindi or English message such as “हमेशा हमारे दिल में”. A respectful tribute for the home or puja room.",
-   specs:[["Type","Statue or bust in glass case"],["Made from","Clear photos of your loved one"],["Case","LED-lit glass, message plaque"],["Size & price","Shared on WhatsApp"]]},
-  BUST(24, "Our largest bust and a striking centrepiece for a home, office reception or memorial corner."),
-  BUST(20, "A grand bust for a living room or office cabin. A fitting gift for anniversaries and retirements."),
-  BUST(16, "A mid-size bust with fine facial detail, popular for birthdays and tributes."),
-  BUST(12, "Fits on a shelf or study table. A personal gift for parents, teachers and mentors, with a name on the base."),
-  BUST(8,  "Our smallest bust, made for desks and bookshelves. A thoughtful surprise for birthdays and farewells."),
+   specs:[["Type","Full-body solo figurine"],["Made from","1–3 clear photos"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]}),
+  FIG({id:"3d-bust", name:"Realistic Portrait Bust", short:"Portrait Bust", cats:["3d-models","personalized"], pos:"50% 25%",
+   gallery:["bust-elder","bust-saree-case"],
+   desc:"A life-like bust of a parent, grandparent or guru, with true skin tones, clothing and details such as a tilak or mala. Available with a glass display case.",
+   specs:[["Type","Portrait bust"],["Made from","Clear photos (front and side)"],["Display","Stand or glass display case"],["Size & price","Shared on WhatsApp"]]}),
+  FIG({id:"3d-tribute", name:"Memorial Tribute Statue in LED Glass Case", short:"Tribute Statue", cats:["3d-models","personalized"], pos:"50% 35%",
+   gallery:["memorial-showcase"],
+   desc:"A lifelike statue of a loved one, set in a lit glass case with flowers and a Hindi or English message such as “हमेशा हमारे दिल में”. A respectful tribute for the home.",
+   specs:[["Type","Statue in glass case"],["Made from","Clear photos of your loved one"],["Case","LED-lit glass, message plaque"],["Size & price","Shared on WhatsApp"]]}),
   {id:"3d-pet", name:"Custom 3D Pet Miniature", short:"3D Pet", cats:["3d-models","personalized"], price:null, motif:"pet",
    pal:{b1:"#f4ece0",b2:"#d3c0a2",c:"#c98a45",k:"#7a4a26"},
-   desc:"Your dog, cat or other pet as a 3D miniature, matched to their colours and markings. A lasting tribute for pet lovers.",
-   specs:[["Type","Pet miniature"],["Made from","Clear photos of your pet"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
+   desc:"Your dog, cat or other pet as a 3D miniature on a clear acrylic base, matched to their colours and markings. A lasting tribute for pet lovers.",
+   specs:[["Type","Pet miniature"],["Made from","Clear photos of your pet"],["Base","Clear acrylic, pet's name on request"],["Size & price","Shared on WhatsApp"]]},
   {id:"diya-set", name:"Hand-made Clay Diya Set", cats:["traditional","wedding"], price:449, img:"images/diya.jpg", motif:"diya", pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"},
    desc:"Clay diyas shaped by hand for Diwali, housewarmings and the pooja room. Set of six.",
    specs:[["Material","Terracotta"],["Set","6 diyas, about 3 in wide"],["Craft","Hand-shaped clay"]]},
@@ -878,8 +892,8 @@ const PRODUCTS = [
    specs:[["Material","Wood, lacquer finish"],["Set","6 pieces"],["Craft","Channapatna toys, Karnataka"]]}
 ];
 
-const HERO_IDS = ["3d-couple","kathputli","blue-vase","diya-set","pooja-thali","peacock-miniature","brass-diya-initials","temple-bell","elephant"];
-const INSTA_IDS = ["pooja-thali","kalash","peacock-miniature","temple-bell","mughal-miniature","elephant-keepsake"];
+const HERO_IDS = ["3d-couple","kathputli","3d-family","blue-vase","3d-solo","pooja-thali","3d-couple-western","peacock-miniature","3d-bust"];
+const INSTA_IDS = ["3d-tribute","3d-couple","3d-family","3d-bust","3d-couple-western","3d-solo"];
 /* Photos from Wikimedia Commons, resized/cropped. Keep these credits while the photos are used. */
 const CREDITS = [
   ["diya.jpg","Diya Lamp","Ara Basu","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Diya_Lamp.jpg"],
@@ -896,11 +910,8 @@ const CREDITS = [
   ["brasslamp.jpg","Kamatchi Vilakku","Saral Shots","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Kamatchi_Vilakku.jpg"],
   ["block.jpg","Hand-carved teak wood printing block used in Bagru Rajasthan","Blockprint","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Hand-carved_teak_wood_printing_block_used_in_Bagru_Rajasthan.jpg"],
   ["channapatna.jpg","Finished Channapatna toys","KartikMistry","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg"],
-  ["fig-couple-1.jpg","3D selfie in 1:20 scale as received from Shapeways (example 3D-printed figurine)","Fred Hsu","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:3D_selfie_in_1-20_scale_as_received_from_Shapeways,_the_printer_company_for_Madurodam%27s_Fantasitron_IMG_4557_FRD.jpg"],
-  ["fig-couple-2.jpg","3D Selfie in 1:20 scale scanned at Madurodam and printed by Shapeways (example 3D-printed figurine)","Fred Hsu","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:3D_Selfie_in_1_20_scale_scanned_at_Madurodam_and_printed_by_Shapeways_IMG_4824_FRD.jpg"],
-  ["head.glb","Infinite, 3D Head Scan (sample 3D model)","Lee Perry-Smith, Infinite Realities","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/","https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf/LeePerrySmith"]
 ];
-const CRAFTS = ["Custom 3D Portrait Busts","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
+const CRAFTS = ["Personalized 3D Figurines","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
 
 /* ============ Illustrated product renders (SVG) ============ */
 let UID = 0;
@@ -1011,9 +1022,11 @@ function art(motif, pal, label){
       <g transform="translate(-4 73) scale(.66)">${bustG(pal.k || "#d9455f","#c99572",true)}</g>
       <g transform="translate(72 66) scale(.7)">${bustG(pal.c || "#26222a","#b97a55")}</g>`; break;
     case "pet": b = `${sh(56,186)}
-      <path d="M50 170H150L158 186H42Z" fill="#1f1a17"/><rect x="78" y="150" width="44" height="22" fill="#2b2521"/>
-      <path d="M44 158C44 120 70 104 100 104C130 104 156 120 156 158Z" fill="${pal.c}"/>
-      <path d="M44 158C44 120 70 104 100 104C130 104 156 120 156 158Z" fill="${S}"/>
+      <ellipse cx="100" cy="174" rx="74" ry="15" fill="#c9d9e1" opacity=".75"/>
+      <ellipse cx="100" cy="170" rx="74" ry="15" fill="#f4f9fb" opacity=".85" stroke="#fff" stroke-width="1.5"/>
+      <path d="M48 166C46 124 70 104 100 104C130 104 154 124 152 166Q100 176 48 166Z" fill="${pal.c}"/>
+      <path d="M48 166C46 124 70 104 100 104C130 104 154 124 152 166Q100 176 48 166Z" fill="${S}"/>
+      <text x="100" y="182" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" letter-spacing="2" fill="#7c8f98">YOUR PET'S NAME</text>
       <path d="M62 44C48 50 44 82 54 98C62 92 68 70 72 56Z" fill="${pal.k}"/><path d="M138 44C152 50 156 82 146 98C138 92 132 70 128 56Z" fill="${pal.k}"/>
       <ellipse cx="100" cy="70" rx="36" ry="34" fill="${pal.c}"/>
       <ellipse cx="100" cy="90" rx="20" ry="15" fill="#f3e3cc"/>
@@ -1202,7 +1215,7 @@ function art(motif, pal, label){
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${defs}${b}</svg>`;
 }
 function artBox(item, extraClass=""){
-  const visual = item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy">` : art(item.motif, item.pal, item.name);
+  const visual = item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy" style="object-position:${item.pos || "50% 50%"}">` : art(item.motif, item.pal, item.name);
   return `<div class="art ${extraClass}" style="--b1:${item.pal.b1};--b2:${item.pal.b2}">${visual}</div>`;
 }
 
@@ -1370,82 +1383,28 @@ render();
 
 /* About collage + Instagram */
 $("#collage").insertAdjacentHTML("afterbegin", [byId.kathputli, {name:"Bagru hand block printing", img:"images/block.jpg", pal:{b1:"#f4ece0",b2:"#d3c0a2"}}, byId["blue-vase"]].map((p,i)=>artBox(p, "c"+(i+1))).join(""));
-$("#bustLine").innerHTML = [24,20,16,12,8].map(s=>`<figure style="flex:${s}"><figcaption>${s} inch</figcaption>${art("bust", byId["bust-"+s].pal, s+" inch bust")}</figure>`).join("");
-/* Live 3D viewer: sample head scan (models/head, CC BY 3.0). Loads only when the section is near the screen.
-   To show your own work, export a .glb and replace models/head/head.glb (and its textures). */
+/* 3D section showcase: our own figurine photos */
+const WORK = [
+  ["couple-traditional","Couple figurine in blue Punjabi outfits on a clear acrylic base","50% 35%"],
+  ["couple-traditional-back","Back view of the same figurine, with painted hair and dupatta","50% 35%"],
+  ["family-four","Family figurine: parents with a toddler and a daughter","50% 35%"],
+  ["couple-wedding","Couple figurine in traditional wedding outfits","50% 30%"],
+  ["bust-elder","Realistic portrait bust with tilak and folded hands","50% 30%"],
+  ["memorial-showcase","Memorial statue in a lit glass case with flowers","50% 40%"],
+  ["solo-yellow","Solo figurine in a yellow summer dress","50% 35%"],
+  ["couple-white-blue","Couple figurine in white and blue outfits","50% 35%"]
+];
 (function(){
-  const host = $("#bustLine");
-  if(!host || !window.WebGLRenderingContext) return;
-  const CDN = "https://cdn.jsdelivr.net/npm/three@0.147.0/";
-  const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
-  let started = false;
-  async function start(){
-    if(started) return; started = true;
-    try { await load(CDN + "build/three.min.js"); await load(CDN + "examples/js/loaders/GLTFLoader.js"); build(); }
-    catch(e){ /* scripts blocked or offline: the drawn lineup stays */ }
+  const main = $("#workMain"), thumbs = $("#workThumbs"); let cur = 0, timer = null;
+  thumbs.innerHTML = WORK.map(([f,alt],i)=>`<button type="button" aria-pressed="${i===0}" aria-label="${esc(alt)}"><img src="images/3d/${f}.jpg" alt="" loading="lazy"></button>`).join("");
+  function show(i){
+    cur = i; const [f,alt,pos] = WORK[i];
+    main.innerHTML = `<img src="images/3d/${f}.jpg" alt="${esc(alt)}" style="object-position:${pos}"><figcaption>${esc(alt)}</figcaption>`;
+    thumbs.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed", String(k===i)));
   }
-  if("IntersectionObserver" in window){
-    const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); start(); } }, {rootMargin:"400px"});
-    io.observe(host);
-  } else start();
-
-  function build(){
-    const wrap = document.createElement("div"); wrap.className = "viewer3d";
-    const label = document.createElement("div"); label.className = "viewer-label";
-    label.innerHTML = `<span>Sample 3D scan · drag to rotate</span><span>Scan: Lee Perry-Smith, CC BY 3.0</span>`;
-    host.append(wrap, label);
-    let renderer;
-    try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
-    catch(e){ wrap.remove(); label.remove(); return; }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputEncoding = THREE.sRGBEncoding;
-    wrap.appendChild(renderer.domElement);
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(30, 4/3, 0.01, 1000);
-    scene.add(new THREE.HemisphereLight(0xfff4e6, 0x4a3c34, 0.85));
-    const key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(3, 4, 5); scene.add(key);
-    const rim = new THREE.DirectionalLight(0xffd59a, 0.9); rim.position.set(-4, 2, -4); scene.add(rim);
-    const fill = new THREE.DirectionalLight(0xc9d8ff, 0.35); fill.position.set(-5, 0, 3); scene.add(fill);
-    const tl = new THREE.TextureLoader();
-    const map = tl.load("models/head/head-color.jpg"); map.encoding = THREE.sRGBEncoding;
-    const normalMap = tl.load("models/head/head-normal.jpg");
-    const pivot = new THREE.Group(); scene.add(pivot);
-
-    function resize(){
-      const r = wrap.getBoundingClientRect(); if(!r.width || !r.height) return;
-      renderer.setSize(r.width, r.height, false);
-      camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
-    }
-    if("ResizeObserver" in window) new ResizeObserver(resize).observe(wrap); else addEventListener("resize", resize);
-
-    new THREE.GLTFLoader().load("models/head/head.glb", gltf => {
-      let mesh = null; gltf.scene.traverse(o => { if(!mesh && o.isMesh) mesh = o; });
-      if(!mesh){ wrap.remove(); label.remove(); return; }
-      mesh.material = new THREE.MeshStandardMaterial({map, normalMap, roughness:.6, metalness:0});
-      const obj = gltf.scene;
-      const box = new THREE.Box3().setFromObject(obj);
-      const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
-      obj.position.sub(center); pivot.add(obj);
-      const h = Math.max(size.x, size.y, size.z);
-      camera.position.set(0, h * .06, h * 2.5); camera.lookAt(0, 0, 0);
-      resize(); wrap.classList.add("ready"); label.classList.add("ready");
-    }, undefined, () => { wrap.remove(); label.remove(); });
-
-    let t = 0, offset = 0, dragging = false, lastX = 0, visible = true;
-    wrap.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; try { wrap.setPointerCapture(e.pointerId); } catch(_){} });
-    wrap.addEventListener("pointermove", e => { if(!dragging) return; offset = Math.max(-1.5, Math.min(1.5, offset + (e.clientX - lastX) * .01)); lastX = e.clientX; });
-    const end = () => { dragging = false; };
-    wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end); wrap.addEventListener("lostpointercapture", end);
-    if("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(wrap);
-    (function loop(){
-      requestAnimationFrame(loop);
-      if(!visible) return;
-      if(!dragging){ if(!reduceMotion) t += .008; offset *= .97; }
-      pivot.rotation.y = Math.sin(t) * .8 + offset;
-      pivot.rotation.x = .04;
-      renderer.render(scene, camera);
-    })();
-  }
+  thumbs.addEventListener("click", e=>{ const b = e.target.closest("button"); if(!b) return; clearInterval(timer); show([...thumbs.children].indexOf(b)); });
+  show(0);
+  if(!reduceMotion) timer = setInterval(()=>show((cur + 1) % WORK.length), 4500);
 })();
 $("#credits").innerHTML = CREDITS.map(([f,t,a,l,lu,pg])=>`<li><a href="${pg}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(a)}, ${lu?`<a href="${lu}" target="_blank" rel="noopener">${l}</a>`:l}</li>`).join("");
 $("#insta").innerHTML = INSTA_IDS.map(id=>{ const p = byId[id]; return `<a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Instagram">${artBox(p)}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span></a>`; }).join("");
@@ -1456,7 +1415,8 @@ const modal = $("#modal"); let lastFocus = null;
 function openModal(id){
   const p = byId[id]; if(!p) return;
   lastFocus = document.activeElement;
-  $("#m-art").innerHTML = artBox(p);
+  const pics = (p.gallery || []).map(g => `images/3d/${g}.jpg`);
+  $("#m-art").innerHTML = artBox(p) + (pics.length > 1 ? `<div class="m-thumbs">${pics.map((src,i)=>`<button type="button" data-src="${src}" aria-pressed="${i===0}" aria-label="Photo ${i+1} of ${pics.length}"><img src="${src}" alt=""></button>`).join("")}</div>` : "");
   $("#m-cat").textContent = p.cats.map(catName).join(" · ");
   $("#m-title").textContent = p.name;
   $("#m-price").innerHTML = priceHTML(p);
@@ -1469,6 +1429,11 @@ function openModal(id){
 }
 function closeModal(){ modal.hidden = true; document.body.style.overflow = ""; if(lastFocus) lastFocus.focus(); }
 modal.addEventListener("click", e=>{ if(e.target.closest("[data-close]")) closeModal(); });
+$("#m-art").addEventListener("click", e=>{
+  const b = e.target.closest("[data-src]"); if(!b) return;
+  const img = $("#m-art .art img"); if(img) img.src = b.dataset.src;
+  $("#m-art").querySelectorAll("[data-src]").forEach(x=>x.setAttribute("aria-pressed", String(x===b)));
+});
 addEventListener("keydown", e=>{ if(e.key==="Escape" && !modal.hidden) closeModal(); });
 
 /* Contact form → WhatsApp */
