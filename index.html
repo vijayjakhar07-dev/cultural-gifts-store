@@ -180,6 +180,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .size-row a b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;color:var(--gold-lt);line-height:1}
 .size-row a span{font-size:.72rem;color:rgba(248,240,225,.65)}
 .size-row a:hover{background:rgba(236,205,126,.14);transform:translateY(-3px)}
+.type-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.type-row a{display:grid;place-items:center;gap:6px;padding:14px 4px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(236,205,126,.25);text-decoration:none;color:var(--gold-lt);transition:transform .25s,background .25s}
+.type-row a svg{width:28px;height:28px}
+.type-row a b{font-weight:500;font-size:.9rem;color:var(--cream)}
+.type-row a:hover{background:rgba(236,205,126,.14);transform:translateY(-3px)}
 .bust-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:.9rem;color:rgba(248,240,225,.78);list-style:none;padding:0;margin:0;counter-reset:s}
 .bust-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
 .bust-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--maroon-dk);display:grid;place-items:center;font-size:.78rem;font-weight:600}
@@ -487,12 +492,21 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
   <div class="wrap bust-grid">
     <div class="bust-photo bust-line" id="bustLine" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes, with a rotatable sample 3D scan"></div>
     <div class="bust-copy">
-      <p class="eyebrow">New · Custom 3D models</p>
+      <p class="eyebrow">New · Personalized 3D miniatures</p>
       <h2 id="bust-title">Your photo, made into a 3D model</h2>
-      <p>Send us clear photos of a loved one, a parent, a mentor or yourself, and we create a realistic 3D bust to keep for life.</p>
+      <p>Send us clear photos and we create a realistic 3D miniature: just you, a couple, the whole family or your pet. A gift to keep for life.</p>
       <ul class="bust-feats">
         <li>100% Custom Made</li><li>Premium Quality</li><li>Realistic Look</li><li>Perfect for Gifting</li><li>Durable &amp; Long Lasting</li>
       </ul>
+      <div class="sizes">
+        <p>What would you like made?</p>
+        <div class="type-row">
+          <a data-type="solo" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></svg><b>Solo</b></a>
+          <a data-type="couple" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12.5 14.6c1-.4 2.4-.6 4-.6 3.3 0 5.5 2.7 5.5 6"/></svg><b>Couple</b></a>
+          <a data-type="family" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="11.5" r="2.2"/><path d="M1.5 19c0-3 2-5.2 4.5-5.2M22.5 19c0-3-2-5.2-4.5-5.2M7.5 21c0-2.6 2-4.6 4.5-4.6s4.5 2 4.5 4.6"/></svg><b>Family</b></a>
+          <a data-type="pet" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.3" cy="6.5" r="2"/><circle cx="14.7" cy="6.5" r="2"/><circle cx="18.5" cy="10.5" r="2"/></svg><b>Pets</b></a>
+        </div>
+      </div>
       <div class="sizes">
         <p>Choose a size to ask on WhatsApp</p>
         <div class="size-row">
@@ -776,6 +790,18 @@ const PRODUCTS = [
   BUST(16, "A mid-size bust with fine facial detail, popular for birthdays and tributes."),
   BUST(12, "Fits on a shelf or study table. A personal gift for parents, teachers and mentors, with a name on the base."),
   BUST(8,  "Our smallest bust, made for desks and bookshelves. A thoughtful surprise for birthdays and farewells."),
+  {id:"3d-couple", name:"Custom 3D Couple Miniature", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, motif:"couple",
+   pal:{b1:"#f4ece0",b2:"#d3c0a2",c:"#26222a",k:"#d9455f"},
+   desc:"The two of you as a pair of 3D miniatures, made from your photos. A gift for weddings, anniversaries and Valentine's Day.",
+   specs:[["Type","Couple, side by side"],["Made from","Clear photos of both"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
+  {id:"3d-family", name:"Custom 3D Family Miniature", short:"3D Family", cats:["3d-models","personalized"], price:null, motif:"bustrow",
+   pal:{b1:"#f4ece0",b2:"#d3c0a2"},
+   desc:"Parents, children and grandparents together in one 3D set. A keepsake for a family home, a milestone birthday or a reunion.",
+   specs:[["Type","Family group"],["Made from","Clear photos of each person"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
+  {id:"3d-pet", name:"Custom 3D Pet Miniature", short:"3D Pet", cats:["3d-models","personalized"], price:null, motif:"pet",
+   pal:{b1:"#f4ece0",b2:"#d3c0a2",c:"#c98a45",k:"#7a4a26"},
+   desc:"Your dog, cat or other pet as a 3D miniature, matched to their colours and markings. A lasting tribute for pet lovers.",
+   specs:[["Type","Pet miniature"],["Made from","Clear photos of your pet"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
   {id:"diya-set", name:"Hand-made Clay Diya Set", cats:["traditional","wedding"], price:449, img:"images/diya.jpg", motif:"diya", pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"},
    desc:"Clay diyas shaped by hand for Diwali, housewarmings and the pooja room. Set of six.",
    specs:[["Material","Terracotta"],["Set","6 diyas, about 3 in wide"],["Craft","Hand-shaped clay"]]},
@@ -875,13 +901,13 @@ function art(motif, pal, label){
   const sh = (rx=62, cy=174) => `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="8" fill="#1a0a05" opacity=".2"/>`;
   const range = (a,b,s) => { const r=[]; for(let i=a;i<=b;i+=s) r.push(i); return r; };
   const gold = "#f0cf7a";
-  const bustG = (c, k) => `
+  const bustG = (c, k, long) => `
       <path d="M50 170H150L158 186H42Z" fill="#1f1a17"/>
       <rect x="78" y="148" width="44" height="24" fill="#2b2521"/>
       <rect x="88" y="80" width="24" height="26" rx="8" fill="${k}"/>
       <path d="M28 156C28 120 50 104 78 100L100 114L122 100C150 104 172 120 172 156Z" fill="${c}"/>
       <path d="M28 156C28 120 50 104 78 100L100 114L122 100C150 104 172 120 172 156Z" fill="${S}"/>
-      <path d="M80 100L100 126L120 100L111 96L100 110L89 96Z" fill="#f6f2e8"/>
+      ${long ? `<path d="M70 48C64 92 68 118 82 128L118 128C132 118 136 92 130 48Z" fill="#1d1612"/>` : `<path d="M80 100L100 126L120 100L111 96L100 110L89 96Z" fill="#f6f2e8"/>`}
       <ellipse cx="74" cy="60" rx="5" ry="8" fill="${k}"/><ellipse cx="126" cy="60" rx="5" ry="8" fill="${k}"/>
       <ellipse cx="100" cy="58" rx="26" ry="31" fill="${k}"/>
       <path d="M74 56C71 30 86 22 100 22C116 22 131 30 126 56C122 42 112 37 100 37C88 37 78 42 74 56Z" fill="#1d1612"/>
@@ -895,8 +921,25 @@ function art(motif, pal, label){
     case "bust": b = `${sh(60,186)}${bustG(pal.c, pal.k)}`; break;
     case "bustrow": b = `<ellipse cx="100" cy="190" rx="94" ry="7" fill="#1a0a05" opacity=".18"/>
       <g transform="translate(-10 103) scale(.5)">${bustG("#e98a3a","#a86b48")}</g>
-      <g transform="translate(107 93.7) scale(.55)">${bustG("#d9455f","#b97a55")}</g>
-      <g transform="translate(30 66) scale(.7)">${bustG("#d99aa0","#d9a07a")}</g>`; break;
+      <g transform="translate(107 93.7) scale(.55)">${bustG("#d9455f","#b97a55",true)}</g>
+      <g transform="translate(30 66) scale(.7)">${bustG("#26222a","#c98d64")}</g>`; break;
+    case "couple": b = `<ellipse cx="100" cy="190" rx="92" ry="7" fill="#1a0a05" opacity=".18"/>
+      <g transform="translate(-4 73) scale(.66)">${bustG(pal.k || "#d9455f","#c99572",true)}</g>
+      <g transform="translate(72 66) scale(.7)">${bustG(pal.c || "#26222a","#b97a55")}</g>`; break;
+    case "pet": b = `${sh(56,186)}
+      <path d="M50 170H150L158 186H42Z" fill="#1f1a17"/><rect x="78" y="150" width="44" height="22" fill="#2b2521"/>
+      <path d="M44 158C44 120 70 104 100 104C130 104 156 120 156 158Z" fill="${pal.c}"/>
+      <path d="M44 158C44 120 70 104 100 104C130 104 156 120 156 158Z" fill="${S}"/>
+      <path d="M62 44C48 50 44 82 54 98C62 92 68 70 72 56Z" fill="${pal.k}"/><path d="M138 44C152 50 156 82 146 98C138 92 132 70 128 56Z" fill="${pal.k}"/>
+      <ellipse cx="100" cy="70" rx="36" ry="34" fill="${pal.c}"/>
+      <ellipse cx="100" cy="90" rx="20" ry="15" fill="#f3e3cc"/>
+      <ellipse cx="100" cy="82" rx="7" ry="5" fill="#1d1612"/>
+      <path d="M100 87V93M92 95Q100 100 108 95" stroke="#1d1612" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="86" cy="64" r="4.2" fill="#1d1612"/><circle cx="114" cy="64" r="4.2" fill="#1d1612"/>
+      <circle cx="87.3" cy="62.6" r="1.3" fill="#fff"/><circle cx="115.3" cy="62.6" r="1.3" fill="#fff"/>
+      <ellipse cx="100" cy="70" rx="36" ry="34" fill="${S}"/>
+      <path d="M66 106Q100 120 134 106" stroke="#b4532a" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <circle cx="100" cy="117" r="5.5" fill="${gold}"/>`; break;
     case "diya": b = `
       <circle cx="170" cy="70" r="48" fill="${G}"/>${sh(64)}
       <path d="M146 112C160 108 170 100 176 92C176 106 166 118 150 124Z" fill="${pal.c}"/>
@@ -1100,6 +1143,13 @@ $("#igLink").href = CONFIG.instagramUrl;
 $("#pinLink").href = wa("Hello! I'd like to know about delivery to my area. My PIN code is: ");
 $("#yr").textContent = new Date().getFullYear();
 document.querySelectorAll("[data-size]").forEach(a=>a.href = wa(bustMsg(a.dataset.size)));
+const TYPE_MSG = {
+  solo:"Hello! I'd like a personalized solo 3D miniature made from my photo.",
+  couple:"Hello! I'd like a personalized couple 3D miniature made from our photos.",
+  family:"Hello! I'd like a personalized family 3D miniature made from our photos.",
+  pet:"Hello! I'd like a personalized 3D miniature of my pet made from photos."
+};
+document.querySelectorAll("[data-type]").forEach(a=>a.href = wa(TYPE_MSG[a.dataset.type] + " Please share product details, prices, and delivery information."));
 $("#bustLink").href = wa("Hello! I'd like a custom 3D model made from my photo. I'll send the photos here. Please share product details, prices, and delivery information.");
 
 /* Tilt */
@@ -1182,7 +1232,7 @@ const catGrid = $("#catGrid");
 catGrid.innerHTML = CATS.map(c=>{
   const n = PRODUCTS.filter(p=>p.cats.includes(c.id)).length;
   const feature = c.id === "3d-models";
-  const countLabel = feature ? `${n} sizes · made from your photo` : `${n} gift${n===1?"":"s"}`;
+  const countLabel = feature ? "Solo · Couple · Family · Pets" : `${n} gift${n===1?"":"s"}`;
   return `<button class="cat tilt${feature?" cat-feature":""}" type="button" data-cat="${c.id}">${artBox(c)}${feature?`<span class="new-badge">New</span>`:""}<span class="cat-body"><h3>${esc(c.name)}</h3><span>${countLabel}<i>Browse →</i></span></span></button>`;
 }).join("");
 catGrid.querySelectorAll(".cat").forEach(el=>bindTilt(el, 12));
