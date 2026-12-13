@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Indian cultural gifts, Rajasthani handicrafts, spiritual brassware, miniature paintings and premium gift hampers. Book on WhatsApp, delivered across India.">
-<meta name="keywords" content="Indian cultural gifts, Rajasthani handicrafts, blue pottery, brass gifts, kathputli, miniature painting, gift hampers, corporate gifts, personalised gifts, all India shipping">
+<meta name="description" content="Indian cultural gifts, custom 3D model busts from your photos, Rajasthani handicrafts, spiritual brassware, miniature paintings and premium gift hampers. Book on WhatsApp, delivered across India.">
+<meta name="keywords" content="Indian cultural gifts, custom 3D model from photo, 3D bust, Rajasthani handicrafts, blue pottery, brass gifts, kathputli, miniature painting, gift hampers, corporate gifts, personalised gifts, all India shipping">
 <meta name="theme-color" content="#36080f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kalaa Virasat – Celebrate India's Culture, Gift Its Beauty">
-<meta property="og:description" content="Unique cultural gifts, handcrafted treasures and traditional collections. Delivered across India. Book on WhatsApp.">
+<meta property="og:description" content="Unique cultural gifts, custom 3D models from your photos, handcrafted treasures and traditional collections. Delivered across India. Book on WhatsApp.">
+<meta property="og:image" content="images/3d-busts-lineup.jpg">
 <title>Kalaa Virasat – Indian Cultural Gifts &amp; Handicrafts</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,7 +124,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .art{position:relative;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 28%,var(--b1),var(--b2));overflow:hidden}
 .art::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.08))}
 .art svg{width:86%;height:86%;position:relative;z-index:1;filter:drop-shadow(0 14px 14px rgba(42,20,13,.22));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.art img{width:100%;height:100%;object-fit:cover}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tilt:hover .art img{transform:scale(1.05)}
 
 /* Marquee */
 .marquee{background:var(--maroon);color:var(--gold-lt);overflow:hidden;border-block:1px solid rgba(236,205,126,.25)}
@@ -139,7 +141,33 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .tilt:hover .art svg{transform:translateY(-8px) scale(1.07)}
 
 /* Categories */
-.cat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.cat-feature{grid-column:span 2}
+.cat-feature .art{aspect-ratio:auto;flex:1;min-height:220px}
+.new-badge{position:absolute;left:14px;top:14px;z-index:2;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--maroon);color:var(--gold-lt);padding:.35rem .75rem;border-radius:999px}
+
+/* Custom 3D models */
+.bust{background:radial-gradient(700px 420px at 15% 20%,rgba(201,150,46,.2),transparent 60%),linear-gradient(150deg,#4a0e19,#2a060c);color:var(--cream);overflow:hidden}
+.bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
+.bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.bust-photo img{width:100%;height:auto}
+.bust-copy{display:grid;gap:20px;min-width:0}
+.bust-copy h2{font-size:clamp(2rem,4vw,3rem);color:var(--cream)}
+.bust-copy .eyebrow{color:var(--gold-lt)}
+.bust-copy>p{color:rgba(248,240,225,.78);font-size:1.05rem}
+.bust-feats{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.bust-feats li{font-size:.84rem;padding:.4rem .85rem;border-radius:999px;border:1px solid rgba(236,205,126,.3);color:var(--gold-lt)}
+.sizes{display:grid;gap:10px}
+.sizes>p{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,240,225,.6)}
+.size-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.size-row a{display:grid;place-items:center;gap:2px;padding:12px 4px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(236,205,126,.25);text-decoration:none;color:var(--cream);transition:transform .25s,background .25s}
+.size-row a b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;color:var(--gold-lt);line-height:1}
+.size-row a span{font-size:.72rem;color:rgba(248,240,225,.65)}
+.size-row a:hover{background:rgba(236,205,126,.14);transform:translateY(-3px)}
+.bust-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:.9rem;color:rgba(248,240,225,.78);list-style:none;padding:0;margin:0;counter-reset:s}
+.bust-steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start}
+.bust-steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--maroon-dk);display:grid;place-items:center;font-size:.78rem;font-weight:600}
+.price .ask{font-size:1.1rem;color:var(--terracotta)}
 .cat{border-radius:22px;overflow:hidden;background:#fffaf1;border:1px solid var(--line);text-align:left;padding:0;color:inherit;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(255,255,255,.8) inset}
 .cat:hover{box-shadow:0 30px 50px -28px rgba(107,20,36,.55)}
 .cat .art{aspect-ratio:1/1}
@@ -312,11 +340,12 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .modal-close{position:absolute;right:14px;top:14px;z-index:4;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,250,241,.92);color:var(--maroon);font-size:1.4rem;line-height:1;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}
 
 /* Responsive */
-@media (max-width:1100px){
+@media (max-width:1180px){
   .nav-links{display:none}
   .menu-btn{display:inline-flex}
+}
+@media (max-width:1100px){
   .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .cat-grid .cat:nth-child(10){grid-column:2}
   .insta{grid-template-columns:repeat(3,minmax(0,1fr))}
   .foot-grid{grid-template-columns:1fr 1fr}
 }
@@ -324,7 +353,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
   .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:44px 24px;gap:12px}
   .stage{height:400px}
   .ring-item{width:124px}
-  .ship-grid,.about-grid,.faq-wrap,.contact-card,.modal-box{grid-template-columns:1fr}
+  .ship-grid,.about-grid,.faq-wrap,.contact-card,.modal-box,.bust-grid{grid-template-columns:1fr}
   .why-grid,.quotes{grid-template-columns:1fr 1fr}
   .collage{height:440px;max-width:520px;width:100%;margin-inline:auto}
   .modal-art,.modal-art .art{min-height:280px}
@@ -332,7 +361,9 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 @media (max-width:640px){
   .nav-cta .btn{display:none}
   .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .cat-grid .cat:nth-child(10){grid-column:auto}
+  .cat-feature .art{min-height:200px}
+  .bust-steps{grid-template-columns:1fr}
+  .size-row a b{font-size:1.2rem}
   .cat-body{padding:12px}
   .cat-body h3{font-size:.98rem}
   .why-grid,.quotes,.ship-feats,.row2,.craft-list{grid-template-columns:1fr}
@@ -370,6 +401,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#categories">Categories</a></li>
+        <li><a href="#custom-3d">3D Models</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#shipping">Shipping</a></li>
         <li><a href="#about">About Us</a></li>
@@ -387,6 +419,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#categories">Categories</a></li>
+        <li><a href="#custom-3d">Custom 3D Models</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#shipping">Shipping Information</a></li>
         <li><a href="#about">About Us</a></li>
@@ -431,6 +464,37 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <p>From temple brass to Rajasthani puppets, every collection is chosen for the story it carries. Pick a category to see its gifts.</p>
     </div>
     <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<section class="sec bust" id="custom-3d" aria-labelledby="bust-title">
+  <div class="wrap bust-grid">
+    <div class="bust-photo tilt"><img src="images/3d-busts-lineup.jpg" alt="Five custom 3D model busts in 24, 20, 16, 12 and 8 inch sizes on a wooden table" width="952" height="703" loading="lazy"></div>
+    <div class="bust-copy">
+      <p class="eyebrow">New · Custom 3D models</p>
+      <h2 id="bust-title">Your photo, made into a 3D model</h2>
+      <p>Send us clear photos of a loved one, a parent, a mentor or yourself, and we create a realistic 3D bust to keep for life.</p>
+      <ul class="bust-feats">
+        <li>100% Custom Made</li><li>Premium Quality</li><li>Realistic Look</li><li>Perfect for Gifting</li><li>Durable &amp; Long Lasting</li>
+      </ul>
+      <div class="sizes">
+        <p>Choose a size to ask on WhatsApp</p>
+        <div class="size-row">
+          <a data-size="8" href="https://wa.me/918619188115" target="_blank" rel="noopener"><b>8</b><span>inch</span></a>
+          <a data-size="12" href="https://wa.me/918619188115" target="_blank" rel="noopener"><b>12</b><span>inch</span></a>
+          <a data-size="16" href="https://wa.me/918619188115" target="_blank" rel="noopener"><b>16</b><span>inch</span></a>
+          <a data-size="20" href="https://wa.me/918619188115" target="_blank" rel="noopener"><b>20</b><span>inch</span></a>
+          <a data-size="24" href="https://wa.me/918619188115" target="_blank" rel="noopener"><b>24</b><span>inch</span></a>
+        </div>
+      </div>
+      <ol class="bust-steps">
+        <li>Send clear photos on WhatsApp</li>
+        <li>Pick your size and base name</li>
+        <li>We confirm price and timeline</li>
+        <li>Delivered anywhere in India</li>
+      </ol>
+      <div><a class="btn btn-gold" id="bustLink" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send your photo on WhatsApp</a></div>
+    </div>
   </div>
 </section>
 
@@ -668,7 +732,8 @@ const CONFIG = {
    Products without img show their illustrated render. */
 
 const CATS = [
-  {id:"traditional",  name:"Traditional Indian Gifts",     motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
+  {id:"3d-models",    name:"Custom 3D Models",             img:"images/3d-busts-lineup.jpg", pal:{b1:"#efe6da",b2:"#c2ad92"}},
+  {id:"traditional", name:"Traditional Indian Gifts",     motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
   {id:"rajasthani",   name:"Rajasthani Handicrafts",       motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
   {id:"spiritual",    name:"Spiritual & Religious Gifts",  motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
   {id:"decor",        name:"Handmade Decorative Items",    motif:"bluevase",  pal:{b1:"#eef1ef",b2:"#bfd0cc",c:"#1f4e8c",k:"#2f9bb5"}},
@@ -681,7 +746,17 @@ const CATS = [
 ];
 
 /* Sample catalogue: replace names, prices and details with your real stock. */
+const BUST = (size, desc) => ({
+  id:`bust-${size}`, name:`Custom 3D Model Bust – ${size} inch`, short:`3D Bust · ${size} in`, cats:["3d-models","personalized"], price:null,
+  img:`images/3d-bust-${size}.jpg`, pal:{b1:"#efe6da",b2:"#c2ad92"}, desc,
+  specs:[["Height",`${size} inch, with base`],["Made from","Your clear photos"],["Base","Black stand, name on request"],["Price","Shared on WhatsApp"]]
+});
 const PRODUCTS = [
+  BUST(24, "Our largest bust and a striking centrepiece for a home, office reception or memorial corner."),
+  BUST(20, "A grand bust for a living room or office cabin. A fitting gift for anniversaries and retirements."),
+  BUST(16, "A mid-size bust with fine facial detail, popular for birthdays and tributes."),
+  BUST(12, "Fits on a shelf or study table. A personal gift for parents, teachers and mentors, with a name on the base."),
+  BUST(8,  "Our smallest bust, made for desks and bookshelves. A thoughtful surprise for birthdays and farewells."),
   {id:"diya-set", name:"Hand-painted Terracotta Diya Set", cats:["traditional","wedding"], price:449, motif:"diya", pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"},
    desc:"Six clay diyas shaped on the wheel and painted by hand in gold and white. Made for Diwali, housewarmings and the pooja room.",
    specs:[["Material","Terracotta, hand-painted"],["Set","6 diyas, about 3 in wide"],["Craft","Wheel-thrown clay"]]},
@@ -741,9 +816,9 @@ const PRODUCTS = [
    specs:[["Material","Wood, hand-painted"],["Size","About 4 in long"],["Craft","Wood carving"]]}
 ];
 
-const HERO_IDS = ["blue-vase","kathputli","diya-set","kalash","peacock","mughal-miniature","diwali-hamper","elephant"];
-const INSTA_IDS = ["pooja-thali","jewel-box","block-cushion","temple-bell","name-plate","wedding-hamper"];
-const CRAFTS = ["Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
+const HERO_IDS = ["bust-20","blue-vase","kathputli","diya-set","kalash","peacock","mughal-miniature","diwali-hamper","elephant"];
+const INSTA_IDS = ["pooja-thali","jewel-box","bust-12","temple-bell","name-plate","wedding-hamper"];
+const CRAFTS = ["Custom 3D Portrait Busts","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
 
 /* ============ Illustrated product renders (SVG) ============ */
 let UID = 0;
@@ -951,7 +1026,11 @@ function artBox(item, extraClass=""){
 const $ = s => document.querySelector(s);
 const inr = n => "₹" + n.toLocaleString("en-IN");
 const wa = msg => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
-const productMsg = p => `Hello! I am interested in the "${p.name}" (${inr(p.price)}) from your cultural gifts collection. Please share product details, prices, and delivery information.`;
+const productMsg = p => p.price
+  ? `Hello! I am interested in the "${p.name}" (${inr(p.price)}) from your cultural gifts collection. Please share product details, prices, and delivery information.`
+  : `Hello! I am interested in the "${p.name}" made from my photo. Please share product details, prices, and delivery information.`;
+const priceHTML = p => p.price ? `${inr(p.price)}<small>+ delivery</small>` : `<span class="ask">Price on WhatsApp</span>`;
+const bustMsg = size => `Hello! I'd like a custom 3D model made from my photo, size ${size} inch. Please share product details, prices, and delivery information.`;
 const catName = id => (CATS.find(c=>c.id===id)||{}).name || "";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -963,6 +1042,8 @@ document.querySelectorAll("[data-wa]").forEach(a=>a.href = wa(CONFIG.generalMess
 $("#igLink").href = CONFIG.instagramUrl;
 $("#pinLink").href = wa("Hello! I'd like to know about delivery to my area. My PIN code is: ");
 $("#yr").textContent = new Date().getFullYear();
+document.querySelectorAll("[data-size]").forEach(a=>a.href = wa(bustMsg(a.dataset.size)));
+$("#bustLink").href = wa("Hello! I'd like a custom 3D model made from my photo. I'll send the photos here. Please share product details, prices, and delivery information.");
 
 /* Tilt */
 function bindTilt(el, max = 9){
@@ -1004,7 +1085,7 @@ $("#marquee").innerHTML = [...CRAFTS, ...CRAFTS].map(c=>`<span>${c}</span>`).joi
 (function(){
   const ring = $("#ring"), stage = $("#stage");
   const items = HERO_IDS.map(id=>byId[id]);
-  ring.innerHTML = items.map(p=>`<div class="ring-item"><button class="ring-card" type="button" data-view="${p.id}">${artBox(p)}<span class="cap"><b>${esc(p.name.split(" ").slice(-2).join(" "))}</b>${inr(p.price)}</span></button></div>`).join("");
+  ring.innerHTML = items.map(p=>`<div class="ring-item"><button class="ring-card" type="button" data-view="${p.id}">${artBox(p)}<span class="cap"><b>${esc(p.short || p.name.split(" ").slice(-2).join(" "))}</b>${p.price ? inr(p.price) : "Made from your photo"}</span></button></div>`).join("");
   const els = [...ring.children], n = els.length;
   let angle = 0, R = 260, tilt = -6, tiltT = -6, dragging = false, startX = 0, startA = 0, moved = 0, hover = false;
   const measure = () => { R = Math.min(290, stage.clientWidth * .40); };
@@ -1043,7 +1124,9 @@ $("#marquee").innerHTML = [...CRAFTS, ...CRAFTS].map(c=>`<span>${c}</span>`).joi
 const catGrid = $("#catGrid");
 catGrid.innerHTML = CATS.map(c=>{
   const n = PRODUCTS.filter(p=>p.cats.includes(c.id)).length;
-  return `<button class="cat tilt" type="button" data-cat="${c.id}">${artBox({...c, name:c.name})}<span class="cat-body"><h3>${esc(c.name)}</h3><span>${n} gift${n===1?"":"s"}<i>Browse →</i></span></span></button>`;
+  const feature = c.id === "3d-models";
+  const countLabel = feature ? `${n} sizes · made from your photo` : `${n} gift${n===1?"":"s"}`;
+  return `<button class="cat tilt${feature?" cat-feature":""}" type="button" data-cat="${c.id}">${artBox(c)}${feature?`<span class="new-badge">New</span>`:""}<span class="cat-body"><h3>${esc(c.name)}</h3><span>${countLabel}<i>Browse →</i></span></span></button>`;
 }).join("");
 catGrid.querySelectorAll(".cat").forEach(el=>bindTilt(el, 12));
 catGrid.addEventListener("click", e=>{
@@ -1081,7 +1164,7 @@ function render(){
       <div class="pbody">
         <h3>${esc(p.name)}</h3>
         <p class="pdesc">${esc(p.desc)}</p>
-        <p class="price">${inr(p.price)}<small>+ delivery</small></p>
+        <p class="price">${priceHTML(p)}</p>
         <div class="pbtns">
           <button class="btn btn-ghost" type="button" data-view="${p.id}">View Details</button>
           <a class="btn btn-wa" href="${wa(productMsg(p))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Book Now on WhatsApp</a>
@@ -1106,7 +1189,7 @@ function openModal(id){
   $("#m-art").innerHTML = artBox(p);
   $("#m-cat").textContent = p.cats.map(catName).join(" · ");
   $("#m-title").textContent = p.name;
-  $("#m-price").innerHTML = `${inr(p.price)}<small>+ delivery</small>`;
+  $("#m-price").innerHTML = priceHTML(p);
   $("#m-desc").textContent = p.desc;
   $("#m-specs").innerHTML = p.specs.map(([k,v])=>`<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
   $("#m-wa").href = wa(productMsg(p));
