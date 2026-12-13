@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Indian cultural gifts, custom 3D model busts from your photos, Rajasthani handicrafts, spiritual brassware, miniature paintings and premium gift hampers. Book on WhatsApp, delivered across India.">
-<meta name="keywords" content="Indian cultural gifts, custom 3D model from photo, 3D bust, Rajasthani handicrafts, blue pottery, brass gifts, kathputli, miniature painting, gift hampers, corporate gifts, personalised gifts, all India shipping">
+<meta name="description" content="Indian cultural gifts: Rajasthani kathputli, Jaipur blue pottery, brass lamps and bells, Madhubani and miniature paintings, pooja thalis, gift hampers and custom 3D models from your photos. Book on WhatsApp, delivered across India.">
+<meta name="keywords" content="Indian cultural gifts, Rajasthani handicrafts, kathputli, blue pottery, brass diya, temple bell, Madhubani painting, pooja thali, Channapatna toys, gift hampers, corporate gifts, personalised gifts, custom 3D model from photo, all India shipping">
 <meta name="theme-color" content="#36080f">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kalaa Virasat – Celebrate India's Culture, Gift Its Beauty">
-<meta property="og:description" content="Unique cultural gifts, custom 3D models from your photos, handcrafted treasures and traditional collections. Delivered across India. Book on WhatsApp.">
-<meta property="og:image" content="images/3d-busts-lineup.jpg">
+<meta property="og:description" content="Unique cultural gifts, handcrafted treasures and traditional collections. Delivered across India. Book on WhatsApp.">
+<meta property="og:image" content="images/kathputli.jpg">
 <title>Kalaa Virasat – Indian Cultural Gifts &amp; Handicrafts</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -150,7 +150,15 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust{background:radial-gradient(700px 420px at 15% 20%,rgba(201,150,46,.2),transparent 60%),linear-gradient(150deg,#4a0e19,#2a060c);color:var(--cream);overflow:hidden}
 .bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
 .bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
-.bust-photo img{width:100%;height:auto}
+.bust-line{display:flex;align-items:flex-end;gap:1.5%;padding:48px 22px 0;aspect-ratio:4/3;background:linear-gradient(180deg,#f4ece0 0%,#e9dcc6 74%,#b98a57 74%,#9c6d3f 100%)}
+.bust-line figure{margin:0 0 5%;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.bust-line figcaption{background:#fffaf1;color:var(--maroon);font-size:.78rem;font-weight:500;padding:.2rem .5rem;border-radius:5px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.bust-line svg{width:100%;height:auto;display:block}
+.credits{margin-top:36px;font-size:.84rem}
+.credits summary{cursor:pointer;color:var(--gold-lt)}
+.credits p{margin-top:10px}
+.credits ul{margin-top:10px;display:grid;gap:6px 24px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.credits a{font-size:.84rem;text-decoration:underline}
 .bust-copy{display:grid;gap:20px;min-width:0}
 .bust-copy h2{font-size:clamp(2rem,4vw,3rem);color:var(--cream)}
 .bust-copy .eyebrow{color:var(--gold-lt)}
@@ -469,7 +477,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 <section class="sec bust" id="custom-3d" aria-labelledby="bust-title">
   <div class="wrap bust-grid">
-    <div class="bust-photo tilt"><img src="images/3d-busts-lineup.jpg" alt="Five custom 3D model busts in 24, 20, 16, 12 and 8 inch sizes on a wooden table" width="952" height="703" loading="lazy"></div>
+    <div class="bust-photo bust-line tilt" id="bustLine" role="img" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes"></div>
     <div class="bust-copy">
       <p class="eyebrow">New · Custom 3D models</p>
       <h2 id="bust-title">Your photo, made into a 3D model</h2>
@@ -689,6 +697,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
         </ul>
       </div>
     </div>
+    <details class="credits"><summary>Photo credits</summary><p>Product photos from Wikimedia Commons, resized and cropped, used under the licences listed.</p><ul id="credits"></ul></details>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> <span data-store-name>Kalaa Virasat</span>. All rights reserved.</span><span>Handcrafted heritage · Delivered across India</span></div>
   </div>
 </footer>
@@ -732,23 +741,25 @@ const CONFIG = {
    Products without img show their illustrated render. */
 
 const CATS = [
-  {id:"3d-models",    name:"Custom 3D Models",             img:"images/3d-busts-lineup.jpg", pal:{b1:"#efe6da",b2:"#c2ad92"}},
-  {id:"traditional", name:"Traditional Indian Gifts",     motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
-  {id:"rajasthani",   name:"Rajasthani Handicrafts",       motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
-  {id:"spiritual",    name:"Spiritual & Religious Gifts",  motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
-  {id:"decor",        name:"Handmade Decorative Items",    motif:"bluevase",  pal:{b1:"#eef1ef",b2:"#bfd0cc",c:"#1f4e8c",k:"#2f9bb5"}},
-  {id:"souvenirs",    name:"Cultural Souvenirs",           motif:"elephant",  pal:{b1:"#f4e3c3",b2:"#d4a96d",c:"#6e4a33",k:"#7a1f2b"}},
-  {id:"wedding",      name:"Wedding & Festival Gifts",     motif:"thali",     pal:{b1:"#a23a3f",b2:"#4a0f18"}},
-  {id:"miniature",    name:"Miniature Art & Paintings",    motif:"miniature", pal:{b1:"#f3e7cf",b2:"#cfae78",k:"#7a1f2b"}},
+  {id:"3d-models",    name:"Custom 3D Models",             motif:"bustrow",  pal:{b1:"#f4ece0",b2:"#d3c0a2"}},
+  {id:"traditional", name:"Traditional Indian Gifts",     img:"images/diya.jpg", motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
+  {id:"rajasthani",   name:"Rajasthani Handicrafts",       img:"images/kathputli.jpg", motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
+  {id:"spiritual",    name:"Spiritual & Religious Gifts",  img:"images/brasslamp.jpg", motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
+  {id:"decor",        name:"Handmade Decorative Items",    img:"images/bluepottery.jpg", motif:"bluevase",  pal:{b1:"#eef1ef",b2:"#bfd0cc",c:"#1f4e8c",k:"#2f9bb5"}},
+  {id:"souvenirs",    name:"Cultural Souvenirs",           img:"images/channapatna.jpg", motif:"elephant",  pal:{b1:"#f4e3c3",b2:"#d4a96d",c:"#6e4a33",k:"#7a1f2b"}},
+  {id:"wedding",      name:"Wedding & Festival Gifts",     img:"images/rangoli.jpg", motif:"thali",     pal:{b1:"#a23a3f",b2:"#4a0f18"}},
+  {id:"miniature",    name:"Miniature Art & Paintings",    img:"images/madhubani.jpg", motif:"miniature", pal:{b1:"#f3e7cf",b2:"#cfae78",k:"#7a1f2b"}},
   {id:"hampers",      name:"Premium Gift Hampers",         motif:"hamper",    pal:{b1:"#fde3a7",b2:"#e39a3b",c:"#7a1f2b",k:"#1f7a6a"}},
   {id:"corporate",    name:"Corporate Gifts",              motif:"brassbox",  pal:{b1:"#efe6da",b2:"#c2ad92",k:"#2a140d"}},
   {id:"personalized", name:"Personalized Gifts",           motif:"nameplate", pal:{b1:"#f6ecd8",b2:"#d8bb8a",c:"#6e3f22"}}
 ];
 
 /* Sample catalogue: replace names, prices and details with your real stock. */
+/* Custom 3D busts are shown as illustrations until you add photos of your own work (set img: "images/your-bust.jpg"). */
+const BUST_PAL = {24:["#8a4b3c","#c98d64"],20:["#d99aa0","#d9a07a"],16:["#26222a","#c98d64"],12:["#d9455f","#b97a55"],8:["#e98a3a","#a86b48"]};
 const BUST = (size, desc) => ({
   id:`bust-${size}`, name:`Custom 3D Model Bust – ${size} inch`, short:`3D Bust · ${size} in`, cats:["3d-models","personalized"], price:null,
-  img:`images/3d-bust-${size}.jpg`, pal:{b1:"#efe6da",b2:"#c2ad92"}, desc,
+  motif:"bust", pal:{b1:"#f4ece0",b2:"#d3c0a2",c:BUST_PAL[size][0],k:BUST_PAL[size][1]}, desc,
   specs:[["Height",`${size} inch, with base`],["Made from","Your clear photos"],["Base","Black stand, name on request"],["Price","Shared on WhatsApp"]]
 });
 const PRODUCTS = [
@@ -757,33 +768,36 @@ const PRODUCTS = [
   BUST(16, "A mid-size bust with fine facial detail, popular for birthdays and tributes."),
   BUST(12, "Fits on a shelf or study table. A personal gift for parents, teachers and mentors, with a name on the base."),
   BUST(8,  "Our smallest bust, made for desks and bookshelves. A thoughtful surprise for birthdays and farewells."),
-  {id:"diya-set", name:"Hand-painted Terracotta Diya Set", cats:["traditional","wedding"], price:449, motif:"diya", pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"},
-   desc:"Six clay diyas shaped on the wheel and painted by hand in gold and white. Made for Diwali, housewarmings and the pooja room.",
-   specs:[["Material","Terracotta, hand-painted"],["Set","6 diyas, about 3 in wide"],["Craft","Wheel-thrown clay"]]},
-  {id:"temple-bell", name:"Brass Temple Bell with Chain", cats:["spiritual"], price:1250, motif:"bell", pal:{b1:"#fbf1dc",b2:"#e2c896",k:"#1f7a6a"},
-   desc:"A heavy brass bell with a clear, long ring and a green enamel motif. Hang it in the mandir or at the main door.",
-   specs:[["Material","Brass with enamel inlay"],["Size","Bell about 7 in, 12 in chain"],["Craft","Cast and polished brass"]]},
-  {id:"kathputli", name:"Rajasthani Kathputli Puppet", cats:["rajasthani","souvenirs"], price:899, motif:"puppet", pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"},
+  {id:"diya-set", name:"Hand-made Clay Diya Set", cats:["traditional","wedding"], price:449, img:"images/diya.jpg", motif:"diya", pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"},
+   desc:"Clay diyas shaped by hand for Diwali, housewarmings and the pooja room. Set of six.",
+   specs:[["Material","Terracotta"],["Set","6 diyas, about 3 in wide"],["Craft","Hand-shaped clay"]]},
+  {id:"temple-bell", name:"Brass Temple Bell with Chain", cats:["spiritual"], price:1250, img:"images/bell.jpg", motif:"bell", pal:{b1:"#fbf1dc",b2:"#e2c896",k:"#1f7a6a"},
+   desc:"A heavy brass bell with a clear, long ring. Hang it in the mandir or at the main door.",
+   specs:[["Material","Brass"],["Size","Bell about 7 in, 12 in chain"],["Craft","Cast and polished brass"]]},
+  {id:"kathputli", name:"Rajasthani Kathputli Puppet", cats:["rajasthani","souvenirs"], price:899, img:"images/kathputli.jpg", motif:"puppet", pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"},
    desc:"A string puppet with a hand-painted wooden face and a flared, gold-trimmed skirt, in the folk style of Rajasthan's puppeteers.",
    specs:[["Material","Wood, cotton fabric, zari trim"],["Size","About 14 in tall"],["Craft","Rajasthani kathputli"]]},
-  {id:"blue-vase", name:"Jaipur Blue Pottery Vase", cats:["decor","rajasthani"], price:1650, motif:"bluevase", pal:{b1:"#eef1ef",b2:"#bfd0cc",c:"#1f4e8c",k:"#2f9bb5"},
-   desc:"Quartz-based blue pottery with a cobalt flower and turquoise sprigs, glazed by hand in Jaipur's traditional style.",
+  {id:"blue-vase", name:"Jaipur Blue Pottery Vase", cats:["decor","rajasthani"], price:1650, img:"images/bluepottery.jpg", motif:"bluevase", pal:{b1:"#eef1ef",b2:"#bfd0cc",c:"#1f4e8c",k:"#2f9bb5"},
+   desc:"Quartz-based blue pottery with a painted Raja-Rani panel and floral vines, glazed by hand in Jaipur's traditional style.",
    specs:[["Material","Blue pottery (quartz, glaze)"],["Size","About 8 in tall"],["Craft","Jaipur blue pottery"]]},
-  {id:"elephant", name:"Painted Wooden Elephant", cats:["souvenirs","traditional"], price:1199, motif:"elephant", pal:{b1:"#f4e3c3",b2:"#d4a96d",c:"#6e4a33",k:"#7a1f2b"},
-   desc:"Carved from sheesham wood with a painted maroon-and-gold caparison. A classic keepsake from the land of royal processions.",
-   specs:[["Material","Sheesham wood, hand-painted"],["Size","About 6 in long"],["Craft","Wood carving"]]},
-  {id:"kalash", name:"Brass Kalash with Om Engraving", cats:["spiritual","traditional"], price:1850, motif:"kalash", pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"},
-   desc:"A polished brass kalash engraved with ॐ, for griha pravesh, pooja and festive gifting. Coconut and leaves shown for styling.",
-   specs:[["Material","Brass, engraved"],["Size","About 6 in tall"],["Occasion","Griha pravesh, pooja, festivals"]]},
-  {id:"pooja-thali", name:"Festive Pooja Thali Set", cats:["wedding","spiritual"], price:1499, motif:"thali", pal:{b1:"#fde3a7",b2:"#e3a13a"},
-   desc:"A brass thali with kumkum, haldi and rice bowls and a small diya. Ready for Karva Chauth, weddings and festival aarti.",
-   specs:[["Material","Brass with terracotta diya"],["Size","Thali about 10 in"],["Includes","Thali, 3 bowls, diya"]]},
-  {id:"mughal-miniature", name:"Mughal Garden Miniature Painting", cats:["miniature"], price:2800, motif:"miniature", pal:{b1:"#f3e7cf",b2:"#cfae78",k:"#7a1f2b"},
-   desc:"A framed miniature in the Mughal tradition: a moonlit garden, cypress trees and a peacock, painted in fine detail.",
-   specs:[["Medium","Natural colours on paper, framed"],["Size","8 × 10 in"],["Style","Mughal miniature"]]},
-  {id:"peacock-miniature", name:"Peacock Miniature on Silk", cats:["miniature","decor"], price:3400, motif:"miniature", pal:{b1:"#e4efe8",b2:"#a8c6b6",k:"#1f5e50"},
-   desc:"A peacock in a moonlit garden, painted on silk and set in a gilded frame. A quiet statement piece for a study or living room.",
-   specs:[["Medium","Paint on silk, framed"],["Size","10 × 12 in"],["Style","Rajput miniature"]]},
+  {id:"elephant", name:"Painted Wooden Elephant on Wheels", cats:["souvenirs","traditional"], price:1199, img:"images/elephant.jpg", motif:"elephant", pal:{b1:"#f4e3c3",b2:"#d4a96d",c:"#6e4a33",k:"#7a1f2b"},
+   desc:"A hand-painted wooden elephant on wheels with a decorated saddle cloth. A folk toy and keepsake loved by children and collectors.",
+   specs:[["Material","Wood, hand-painted"],["Size","About 8 in long"],["Craft","Folk wood toy"]]},
+  {id:"kalash", name:"Kalash Puja Decoration Set", cats:["spiritual","traditional"], price:1850, img:"images/kalash.jpg", motif:"kalash", pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"},
+   desc:"A kalash with a diya on top, styled with mango leaves and marigold. For Navratri, griha pravesh and pooja. Fresh flowers shown for styling.",
+   specs:[["Includes","Kalash, diya, leaf set"],["Size","Kalash about 6 in tall"],["Occasion","Navratri, griha pravesh, pooja"]]},
+  {id:"pooja-thali", name:"Festive Pooja Thali Set", cats:["wedding","spiritual"], price:1499, img:"images/thali.jpg", motif:"thali", pal:{b1:"#fde3a7",b2:"#e3a13a"},
+   desc:"A polished thali with small bowls and diyas, ready for festival aarti, Karva Chauth and weddings.",
+   specs:[["Material","Steel thali, clay diyas"],["Size","Thali about 12 in"],["Includes","Thali, bowls, diyas"]]},
+  {id:"mughal-miniature", name:"Mughal Garden Miniature – Art Print", cats:["miniature"], price:1800, img:"images/mughal.jpg", motif:"miniature", pal:{b1:"#f3e7cf",b2:"#cfae78",k:"#7a1f2b"},
+   desc:"A fine-art print of a Mughal-era painting: a white pavilion, cypress trees and a royal gathering in a garden, in rich colour.",
+   specs:[["Medium","Archival art print, framed"],["Size","8 × 12 in"],["Style","Mughal miniature"]]},
+  {id:"peacock-miniature", name:"Madhubani Peacock Painting", cats:["miniature","decor"], price:2400, img:"images/madhubani.jpg", motif:"miniature", pal:{b1:"#e4efe8",b2:"#a8c6b6",k:"#1f5e50"},
+   desc:"Hand-painted Madhubani art from Bihar: a pair of peacocks in a circle of vines, framed by bold patterned borders.",
+   specs:[["Medium","Hand-painted on paper"],["Size","9 × 12 in"],["Style","Madhubani (Mithila)"]]},
+  {id:"radha-krishna", name:"Radha Krishna Jhula Painting", cats:["miniature","spiritual"], price:2650, img:"images/radhakrishna.jpg", motif:"miniature", pal:{b1:"#e4efe8",b2:"#a8c6b6",k:"#1f5e50"},
+   desc:"Radha and Krishna on a swing in a flowering forest, painted in soft devotional colours. For the pooja room or living room.",
+   specs:[["Medium","Hand-painted on canvas"],["Size","12 × 16 in"],["Theme","Radha Krishna"]]},
   {id:"diwali-hamper", name:"Diwali Celebration Hamper", cats:["hampers","wedding"], price:2499, motif:"hamper", pal:{b1:"#fde3a7",b2:"#e39a3b",c:"#7a1f2b",k:"#1f7a6a"},
    desc:"A cane basket with dry fruits, a sweets box, diyas and marigold styling, tied with a silk ribbon.",
    specs:[["Basket","Handwoven cane"],["Contents","Dry fruits, sweets box, diyas"],["Custom","Contents can be changed"]]},
@@ -799,25 +813,39 @@ const PRODUCTS = [
   {id:"name-plate", name:"Personalised Hindi Name Plate", cats:["personalized"], price:1299, motif:"nameplate", pal:{b1:"#f6ecd8",b2:"#d8bb8a",c:"#6e3f22"},
    desc:"A carved wooden name plate with शुभ स्वागतम् and your family name in gold, hung with a toran-style string.",
    specs:[["Material","Wood, gold lettering"],["Size","About 12 × 6 in"],["Text","Hindi or English, your wording"]]},
-  {id:"brass-diya-initials", name:"Brass Diya with Engraved Initials", cats:["personalized","wedding"], price:999, motif:"diya", pal:{b1:"#fff4dc",b2:"#e2bd76",c:"#b8862a",k:"#7a1f2b"},
-   desc:"A brass diya engraved with initials or a short name. A keepsake for weddings, anniversaries and a first Diwali.",
-   specs:[["Material","Brass"],["Size","About 4 in wide"],["Engraving","Up to 12 characters"]]},
-  {id:"peacock", name:"Enamelled Brass Peacock", cats:["decor"], price:2250, motif:"peacock", pal:{b1:"#e4efe8",b2:"#a8c6b6",k:"#1f7a6a"},
-   desc:"India's national bird with a fanned tail of enamelled eyes, set on a polished brass plinth.",
-   specs:[["Material","Brass with enamel"],["Size","About 7 in tall"],["Craft","Cast brass, hand-enamelled"]]},
+  {id:"brass-diya-initials", name:"Brass Kamakshi Deepam", cats:["spiritual","wedding"], price:1399, img:"images/brasslamp.jpg", motif:"diya", pal:{b1:"#fff4dc",b2:"#e2bd76",c:"#b8862a",k:"#7a1f2b"},
+   desc:"A brass Kamakshi lamp with Goddess Gajalakshmi in relief. A traditional gift for griha pravesh, weddings and the pooja room.",
+   specs:[["Material","Brass"],["Size","About 6 in tall"],["Craft","Cast brass"]]},
   {id:"block-cushion", name:"Sanganeri Block-Print Cushion Cover", cats:["rajasthani","decor"], price:599, motif:"cushion", pal:{b1:"#f9ecd6",b2:"#e5c08f",c:"#b4532a",k:"#7a1f2b"},
    desc:"Hand block-printed cotton with paisley butis in madder red, printed the Sanganer way.",
    specs:[["Material","Cotton, hand block-printed"],["Size","16 × 16 in, zip closure"],["Craft","Sanganeri block print"]]},
   {id:"jewel-box", name:"Mirror-Work Jewellery Box", cats:["wedding","traditional"], price:1099, motif:"jewelbox", pal:{b1:"#f9e0d0",b2:"#d58a6a",c:"#7a1f2b",k:"#1f7a6a"},
    desc:"A lacquered box with mirror work and gold trims. A shagun gift for brides, sisters and bridesmaids.",
    specs:[["Material","Lacquered wood, mirror work"],["Size","About 7 × 4 in"],["Occasion","Weddings, Raksha Bandhan"]]},
-  {id:"elephant-keepsake", name:"Painted Elephant Keepsake", cats:["souvenirs"], price:699, motif:"elephant", pal:{b1:"#eef1ef",b2:"#c3d0d3",c:"#5d6f80",k:"#b4532a"},
-   desc:"A smaller painted elephant, light enough to carry in a suitcase. A souvenir that takes a piece of Rajasthan home.",
-   specs:[["Material","Wood, hand-painted"],["Size","About 4 in long"],["Craft","Wood carving"]]}
+  {id:"elephant-keepsake", name:"Channapatna Wooden Toy Set", cats:["souvenirs","traditional"], price:699, img:"images/channapatna.jpg", motif:"elephant", pal:{b1:"#eef1ef",b2:"#c3d0d3",c:"#5d6f80",k:"#b4532a"},
+   desc:"Lacquered wooden toys from Channapatna, Karnataka, in bright fruit shapes with a spinning top and a tiny painted box. Light enough to pack in a suitcase.",
+   specs:[["Material","Wood, lacquer finish"],["Set","6 pieces"],["Craft","Channapatna toys, Karnataka"]]}
 ];
 
-const HERO_IDS = ["bust-20","blue-vase","kathputli","diya-set","kalash","peacock","mughal-miniature","diwali-hamper","elephant"];
-const INSTA_IDS = ["pooja-thali","jewel-box","bust-12","temple-bell","name-plate","wedding-hamper"];
+const HERO_IDS = ["kathputli","blue-vase","diya-set","pooja-thali","peacock-miniature","brass-diya-initials","temple-bell","elephant"];
+const INSTA_IDS = ["pooja-thali","kalash","peacock-miniature","temple-bell","mughal-miniature","elephant-keepsake"];
+/* Photos from Wikimedia Commons, resized/cropped. Keep these credits while the photos are used. */
+const CREDITS = [
+  ["diya.jpg","Diya Lamp","Ara Basu","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Diya_Lamp.jpg"],
+  ["rangoli.jpg","Rangoli and Diyas","RashmiGhorpade","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Rangoli_and_Diyas.jpg"],
+  ["bell.jpg","Brass Temple Bell","Ravi Kumar","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Brass_Temple_Bell_(24275541).jpeg"],
+  ["kathputli.jpg","Kathputli (Puppet) of Rajasthan","Manojmeena","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Kathputli_(Puppet)_of_Rajasthan.jpg"],
+  ["bluepottery.jpg","Jaipur Blue Pottery Vase with Raja-Rani Design","Neek-Theri","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Jaipur_Blue_Pottery_Vase_with_Raja-Rani_Design.jpg"],
+  ["elephant.jpg","Painted wooden elephant at Sonargaon folklore museum","Wasiul Bahar","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Painted_wooden_elephant_at_Sonargaon_folklore_museum.jpg"],
+  ["kalash.jpg","Navratri Kalash Puja","Ashish Suryavanshi858","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Navratri_Kalash_Puja.jpg"],
+  ["thali.jpg","Hindu pooja thali","suketdedhia","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Hindu_pooja_thali.jpg"],
+  ["mughal.jpg","Yusuf and Zulaikha meet in a garden","Muhammad Nadir Samarqandi","Public domain","","https://commons.wikimedia.org/wiki/File:Yusuf_and_Zulaikha_meet_in_a_garden_(6125077586).jpg"],
+  ["madhubani.jpg","Madhubani painting by Bhuvana Meenakshi","Bhuvana Meenakshi","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Madhubani_painting_by_Bhuvana_Meenakshi.jpg"],
+  ["radhakrishna.jpg","Painting of Radha Krishna","Sachinyadav99990","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:PAINTING_OF_RADHA_KRISHNA.jpg"],
+  ["brasslamp.jpg","Kamatchi Vilakku","Saral Shots","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Kamatchi_Vilakku.jpg"],
+  ["block.jpg","Hand-carved teak wood printing block used in Bagru Rajasthan","Blockprint","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Hand-carved_teak_wood_printing_block_used_in_Bagru_Rajasthan.jpg"],
+  ["channapatna.jpg","Finished Channapatna toys","KartikMistry","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg"]
+];
 const CRAFTS = ["Custom 3D Portrait Busts","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
 
 /* ============ Illustrated product renders (SVG) ============ */
@@ -838,8 +866,28 @@ function art(motif, pal, label){
   const sh = (rx=62, cy=174) => `<ellipse cx="100" cy="${cy}" rx="${rx}" ry="8" fill="#1a0a05" opacity=".2"/>`;
   const range = (a,b,s) => { const r=[]; for(let i=a;i<=b;i+=s) r.push(i); return r; };
   const gold = "#f0cf7a";
+  const bustG = (c, k) => `
+      <path d="M50 170H150L158 186H42Z" fill="#1f1a17"/>
+      <rect x="78" y="148" width="44" height="24" fill="#2b2521"/>
+      <rect x="88" y="80" width="24" height="26" rx="8" fill="${k}"/>
+      <path d="M28 156C28 120 50 104 78 100L100 114L122 100C150 104 172 120 172 156Z" fill="${c}"/>
+      <path d="M28 156C28 120 50 104 78 100L100 114L122 100C150 104 172 120 172 156Z" fill="${S}"/>
+      <path d="M80 100L100 126L120 100L111 96L100 110L89 96Z" fill="#f6f2e8"/>
+      <ellipse cx="74" cy="60" rx="5" ry="8" fill="${k}"/><ellipse cx="126" cy="60" rx="5" ry="8" fill="${k}"/>
+      <ellipse cx="100" cy="58" rx="26" ry="31" fill="${k}"/>
+      <path d="M74 56C71 30 86 22 100 22C116 22 131 30 126 56C122 42 112 37 100 37C88 37 78 42 74 56Z" fill="#1d1612"/>
+      <path d="M86 51Q91 48 96 51M104 51Q109 48 114 51" stroke="#1d1612" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="91" cy="58" r="2.4" fill="#1d1612"/><circle cx="109" cy="58" r="2.4" fill="#1d1612"/>
+      <path d="M100 61L97 70H103" stroke="#7a4a33" stroke-width="1.6" fill="none" opacity=".6"/>
+      <path d="M92 77Q100 81 108 77" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="58" rx="26" ry="31" fill="${S}"/>`;
   let b = "";
   switch(motif){
+    case "bust": b = `${sh(60,186)}${bustG(pal.c, pal.k)}`; break;
+    case "bustrow": b = `<ellipse cx="100" cy="190" rx="94" ry="7" fill="#1a0a05" opacity=".18"/>
+      <g transform="translate(-10 103) scale(.5)">${bustG("#e98a3a","#a86b48")}</g>
+      <g transform="translate(107 93.7) scale(.55)">${bustG("#d9455f","#b97a55")}</g>
+      <g transform="translate(30 66) scale(.7)">${bustG("#d99aa0","#d9a07a")}</g>`; break;
     case "diya": b = `
       <circle cx="170" cy="70" r="48" fill="${G}"/>${sh(64)}
       <path d="M146 112C160 108 170 100 176 92C176 106 166 118 150 124Z" fill="${pal.c}"/>
@@ -1177,7 +1225,9 @@ grid.addEventListener("click", e=>{ const v = e.target.closest("[data-view]"); i
 render();
 
 /* About collage + Instagram */
-$("#collage").insertAdjacentHTML("afterbegin", ["kathputli","kalash","blue-vase"].map((id,i)=>artBox(byId[id], "c"+(i+1))).join(""));
+$("#collage").insertAdjacentHTML("afterbegin", [byId.kathputli, {name:"Bagru hand block printing", img:"images/block.jpg", pal:{b1:"#f4ece0",b2:"#d3c0a2"}}, byId["blue-vase"]].map((p,i)=>artBox(p, "c"+(i+1))).join(""));
+$("#bustLine").innerHTML = [24,20,16,12,8].map(s=>`<figure style="flex:${s}"><figcaption>${s} inch</figcaption>${art("bust", byId["bust-"+s].pal, s+" inch bust")}</figure>`).join("");
+$("#credits").innerHTML = CREDITS.map(([f,t,a,l,lu,pg])=>`<li><a href="${pg}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(a)}, ${lu?`<a href="${lu}" target="_blank" rel="noopener">${l}</a>`:l}</li>`).join("");
 $("#insta").innerHTML = INSTA_IDS.map(id=>{ const p = byId[id]; return `<a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Instagram">${artBox(p)}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span></a>`; }).join("");
 document.querySelectorAll(".why-item, .quote").forEach(el=>bindTilt(el, 6));
 
