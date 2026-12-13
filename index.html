@@ -180,7 +180,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .size-row a b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;color:var(--gold-lt);line-height:1}
 .size-row a span{font-size:.72rem;color:rgba(248,240,225,.65)}
 .size-row a:hover{background:rgba(236,205,126,.14);transform:translateY(-3px)}
-.type-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.type-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .type-row a{display:grid;place-items:center;gap:6px;padding:14px 4px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(236,205,126,.25);text-decoration:none;color:var(--gold-lt);transition:transform .25s,background .25s}
 .type-row a svg{width:28px;height:28px}
 .type-row a b{font-weight:500;font-size:.9rem;color:var(--cream)}
@@ -494,7 +494,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
     <div class="bust-copy">
       <p class="eyebrow">New · Personalized 3D miniatures</p>
       <h2 id="bust-title">Your photo, made into a 3D model</h2>
-      <p>Send us clear photos and we create a realistic 3D miniature: just you, a couple, the whole family or your pet. A gift to keep for life.</p>
+      <p>Send us clear photos and we create a realistic 3D miniature: a full-body figurine of you, a couple or the whole family, your pet, or a tribute statue of a loved one. A gift to keep for life.</p>
       <ul class="bust-feats">
         <li>100% Custom Made</li><li>Premium Quality</li><li>Realistic Look</li><li>Perfect for Gifting</li><li>Durable &amp; Long Lasting</li>
       </ul>
@@ -505,6 +505,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
           <a data-type="couple" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M12.5 14.6c1-.4 2.4-.6 4-.6 3.3 0 5.5 2.7 5.5 6"/></svg><b>Couple</b></a>
           <a data-type="family" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="11.5" r="2.2"/><path d="M1.5 19c0-3 2-5.2 4.5-5.2M22.5 19c0-3-2-5.2-4.5-5.2M7.5 21c0-2.6 2-4.6 4.5-4.6s4.5 2 4.5 4.6"/></svg><b>Family</b></a>
           <a data-type="pet" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="16" rx="4.5" ry="3.8"/><circle cx="5.5" cy="10.5" r="2"/><circle cx="9.3" cy="6.5" r="2"/><circle cx="14.7" cy="6.5" r="2"/><circle cx="18.5" cy="10.5" r="2"/></svg><b>Pets</b></a>
+          <a data-type="tribute" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="1"/><circle cx="12" cy="9" r="2.6"/><path d="M7.5 17c0-2.6 2-4.5 4.5-4.5s4.5 1.9 4.5 4.5"/><path d="M8 19.5h8"/></svg><b>Tribute</b></a>
         </div>
       </div>
       <div class="sizes">
@@ -763,7 +764,7 @@ const CONFIG = {
    Products without img show their illustrated render. */
 
 const CATS = [
-  {id:"3d-models",    name:"Custom 3D Models",             motif:"bustrow",  pal:{b1:"#f4ece0",b2:"#d3c0a2"}},
+  {id:"3d-models",    name:"Custom 3D Models",             motif:"fig-couple", pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"}},
   {id:"traditional", name:"Traditional Indian Gifts",     img:"images/diya.jpg", motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
   {id:"rajasthani",   name:"Rajasthani Handicrafts",       img:"images/kathputli.jpg", motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
   {id:"spiritual",    name:"Spiritual & Religious Gifts",  img:"images/brasslamp.jpg", motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
@@ -785,19 +786,27 @@ const BUST = (size, desc) => ({
   specs:[["Height",`${size} inch, with base`],["Made from","Your clear photos"],["Base","Black stand, name on request"],["Price","Shared on WhatsApp"]]
 });
 const PRODUCTS = [
+  {id:"3d-couple", name:"Custom 3D Couple Figurine", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, motif:"fig-couple",
+   pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"},
+   desc:"The two of you as a full-body 3D figurine, made from your photos, in your own outfits and pose, on a clear acrylic base. A gift for weddings, anniversaries and Valentine's Day.",
+   specs:[["Type","Full-body couple figurine"],["Made from","Clear photos of both"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
+  {id:"3d-family", name:"Custom 3D Family Figurine", short:"3D Family", cats:["3d-models","personalized"], price:null, motif:"fig-family",
+   pal:{b1:"#f3ede4",b2:"#cfc3b0"},
+   desc:"Parents, children and grandparents together as one full-body 3D figurine, babies in arms included. A keepsake for the family home.",
+   specs:[["Type","Full-body family figurine"],["Made from","Clear photos of each person"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
+  {id:"3d-solo", name:"Custom 3D Solo Figurine", short:"3D Solo", cats:["3d-models","personalized"], price:null, motif:"fig-solo",
+   pal:{b1:"#eceae6",b2:"#bdb8b0"},
+   desc:"A full-body 3D figurine of you or a loved one, copied from your favourite photo: outfit, hairstyle and pose. A birthday surprise they will keep for years.",
+   specs:[["Type","Full-body solo figurine"],["Made from","1–3 clear photos"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
+  {id:"3d-tribute", name:"Memorial Tribute Statue in LED Glass Case", short:"Tribute Statue", cats:["3d-models","personalized"], price:null, motif:"memorial",
+   pal:{b1:"#3a0a12",b2:"#1a0508"},
+   desc:"A lifelike statue of a loved one, set in a lit glass case with a flower garland and a Hindi or English message such as “हमेशा हमारे दिल में”. A respectful tribute for the home or puja room.",
+   specs:[["Type","Statue or bust in glass case"],["Made from","Clear photos of your loved one"],["Case","LED-lit glass, message plaque"],["Size & price","Shared on WhatsApp"]]},
   BUST(24, "Our largest bust and a striking centrepiece for a home, office reception or memorial corner."),
   BUST(20, "A grand bust for a living room or office cabin. A fitting gift for anniversaries and retirements."),
   BUST(16, "A mid-size bust with fine facial detail, popular for birthdays and tributes."),
   BUST(12, "Fits on a shelf or study table. A personal gift for parents, teachers and mentors, with a name on the base."),
   BUST(8,  "Our smallest bust, made for desks and bookshelves. A thoughtful surprise for birthdays and farewells."),
-  {id:"3d-couple", name:"Custom 3D Couple Miniature", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, motif:"couple",
-   pal:{b1:"#f4ece0",b2:"#d3c0a2",c:"#26222a",k:"#d9455f"},
-   desc:"The two of you as a pair of 3D miniatures, made from your photos. A gift for weddings, anniversaries and Valentine's Day.",
-   specs:[["Type","Couple, side by side"],["Made from","Clear photos of both"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
-  {id:"3d-family", name:"Custom 3D Family Miniature", short:"3D Family", cats:["3d-models","personalized"], price:null, motif:"bustrow",
-   pal:{b1:"#f4ece0",b2:"#d3c0a2"},
-   desc:"Parents, children and grandparents together in one 3D set. A keepsake for a family home, a milestone birthday or a reunion.",
-   specs:[["Type","Family group"],["Made from","Clear photos of each person"],["Sizes","8 to 24 inch"],["Price","Shared on WhatsApp"]]},
   {id:"3d-pet", name:"Custom 3D Pet Miniature", short:"3D Pet", cats:["3d-models","personalized"], price:null, motif:"pet",
    pal:{b1:"#f4ece0",b2:"#d3c0a2",c:"#c98a45",k:"#7a4a26"},
    desc:"Your dog, cat or other pet as a 3D miniature, matched to their colours and markings. A lasting tribute for pet lovers.",
@@ -861,7 +870,7 @@ const PRODUCTS = [
    specs:[["Material","Wood, lacquer finish"],["Set","6 pieces"],["Craft","Channapatna toys, Karnataka"]]}
 ];
 
-const HERO_IDS = ["kathputli","blue-vase","diya-set","pooja-thali","peacock-miniature","brass-diya-initials","temple-bell","elephant"];
+const HERO_IDS = ["3d-couple","kathputli","blue-vase","diya-set","pooja-thali","peacock-miniature","brass-diya-initials","temple-bell","elephant"];
 const INSTA_IDS = ["pooja-thali","kalash","peacock-miniature","temple-bell","mughal-miniature","elephant-keepsake"];
 /* Photos from Wikimedia Commons, resized/cropped. Keep these credits while the photos are used. */
 const CREDITS = [
@@ -916,8 +925,73 @@ function art(motif, pal, label){
       <path d="M100 61L97 70H103" stroke="#7a4a33" stroke-width="1.6" fill="none" opacity=".6"/>
       <path d="M92 77Q100 81 108 77" stroke="#7a3b2a" stroke-width="2" fill="none" stroke-linecap="round"/>
       <ellipse cx="100" cy="58" rx="26" ry="31" fill="${S}"/>`;
+  /* Full-body figurine, local coords: centre x=50, feet at y=196 */
+  const figG = o => {
+    const dk = "#1d1612", sk = o.skin || "#d9a580";
+    let s = "";
+    if(o.hair === "long") s += `<path d="M38 34C33 70 35 100 40 114L60 114C65 100 67 70 62 34Z" fill="${dk}"/>`;
+    if(o.dress){
+      s += `<rect x="42" y="138" width="6" height="52" rx="3" fill="${sk}"/><rect x="52" y="138" width="6" height="52" rx="3" fill="${sk}"/>
+            <ellipse cx="45" cy="192" rx="6" ry="4" fill="${o.shoe||"#f6f2e8"}"/><ellipse cx="55" cy="192" rx="6" ry="4" fill="${o.shoe||"#f6f2e8"}"/>`;
+    } else if(o.f){
+      s += `<path d="M37 104L63 104L71 189Q50 195 29 189Z" fill="${o.bottom}"/><path d="M37 104L63 104L71 189Q50 195 29 189Z" fill="${S}"/>
+            <ellipse cx="42" cy="192" rx="5" ry="3" fill="${o.shoe||"#c9a24a"}"/><ellipse cx="58" cy="192" rx="5" ry="3" fill="${o.shoe||"#c9a24a"}"/>`;
+    } else {
+      s += `<path d="M38 108L49 108L48 190L39 190ZM51 108L62 108L61 190L52 190Z" fill="${o.bottom}"/>
+            <ellipse cx="43" cy="192" rx="7" ry="4" fill="${o.shoe||"#4a2c18"}"/><ellipse cx="57" cy="192" rx="7" ry="4" fill="${o.shoe||"#4a2c18"}"/>`;
+    }
+    const armC = o.dress ? sk : o.top;
+    s += `<path d="M33 65C26 82 26 100 30 117M67 65C74 82 74 100 70 117" stroke="${armC}" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+    if(o.dress) s += `<path d="M37 64Q50 58 63 64L62 100L38 100Z" fill="${o.top}"/><path d="M38 98L62 98L75 143Q50 150 25 143Z" fill="${o.top}"/>
+            <path d="M27 138Q50 145 73 138" stroke="#fff" stroke-width="1.2" fill="none" opacity=".6"/>
+            ${range(0,11,1).map(i=>`<circle cx="${30+i*4}" cy="${110+(i%3)*9}" r="1.1" fill="#fff" opacity=".7"/>`).join("")}`;
+    else if(o.f) s += `<path d="M34 64Q50 58 66 64L68 132L32 132Z" fill="${o.top}"/>`;
+    else s += `<path d="M30 62Q50 56 70 62L66 ${o.kurta?148:112}L34 ${o.kurta?148:112}Z" fill="${o.top}"/><path d="M45 60L50 69L55 60" stroke="#000" stroke-opacity=".25" stroke-width="1.2" fill="none"/>`;
+    s += `<path d="M30 62Q50 56 70 62L66 ${o.kurta?148:112}L34 ${o.kurta?148:112}Z" fill="${S}" opacity="${o.f||o.dress?0:1}"/>`;
+    if(o.dupatta) s += `<path d="M63 63C70 92 72 122 77 156L69 158C64 124 61 94 55 66Z" fill="${o.dupatta}" opacity=".85"/><path d="M36 67Q50 86 65 64" stroke="${o.dupatta}" stroke-width="4" fill="none" opacity=".75"/>`;
+    if(o.f && !o.dress) s += `${range(0,5,1).map(i=>`<circle cx="${40+i*5}" cy="${120+(i%2)*4}" r="1.2" fill="#fff" opacity=".75"/>`).join("")}`;
+    s += `<circle cx="30" cy="119" r="4" fill="${sk}"/><circle cx="70" cy="119" r="4" fill="${sk}"/>
+          <rect x="46" y="49" width="8" height="13" rx="3" fill="${sk}"/>
+          <ellipse cx="50" cy="40" rx="11" ry="13" fill="${sk}"/>`;
+    if(o.turban) s += `<ellipse cx="50" cy="25" rx="13" ry="9" fill="${o.turban}"/><path d="M37 35C36 22 64 22 63 35C58 30 42 30 37 35Z" fill="${o.turban}"/><path d="M39 28Q50 22 61 30M40 32Q50 26 60 34" stroke="#000" stroke-opacity=".15" fill="none"/>`;
+    else if(o.hair === "long") s += `<path d="M39 41C37 24 46 21 50 21C55 21 63 24 61 41C58 31 54 28 50 28C46 28 42 31 39 41Z" fill="${dk}"/>`;
+    else s += `<path d="M39 38C38 24 46 21 50 21C56 21 63 24 61 38C58 31 54 29 50 29C45 29 41 31 39 38Z" fill="${dk}"/>`;
+    if(o.beard) s += `<path d="M40 42C41 52 46 56 50 56C54 56 59 52 60 42C57 48 53 50 50 50C47 50 43 48 40 42Z" fill="${dk}" opacity=".9"/>`;
+    s += `<circle cx="46" cy="40" r="1.3" fill="${dk}"/><circle cx="54" cy="40" r="1.3" fill="${dk}"/>
+          <path d="M46.5 46Q50 48.6 53.5 46" stroke="#7a3b2a" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+    if(o.bindi) s += `<circle cx="50" cy="34.5" r=".9" fill="#c0272d"/>`;
+    s += `<ellipse cx="43" cy="84" rx="4" ry="13" fill="#fff" opacity=".2"/><ellipse cx="46" cy="36" rx="2.5" ry="4" fill="#fff" opacity=".22"/>`;
+    return s;
+  };
+  const place = (cx, sc, o) => `<g transform="translate(${(cx-50*sc).toFixed(1)} ${(186-196*sc).toFixed(1)}) scale(${sc})">${figG(o)}</g>`;
+  const disc = () => `<ellipse cx="100" cy="195" rx="86" ry="6" fill="#1a0a05" opacity=".14"/>
+      <path d="M18 186v6a82 13 0 0 0 164 0v-6" fill="#d4e2e9" opacity=".6"/>
+      <ellipse cx="100" cy="186" rx="82" ry="13" fill="#e9f1f5" opacity=".6" stroke="#fff" stroke-width="1.4"/>
+      <ellipse cx="88" cy="184" rx="44" ry="5" fill="#fff" opacity=".35"/>
+      <text x="100" y="197" text-anchor="middle" font-family="Jost,sans-serif" font-size="6.5" letter-spacing="1.5" fill="#fff" opacity=".9">${esc(CONFIG.storeName.toUpperCase())}</text>`;
   let b = "";
   switch(motif){
+    case "fig-couple": b = `${disc()}
+      ${place(80, .8, {f:true, hair:"long", bindi:true, skin:"#e6b994", top:pal.k||"#1f4fb4", bottom:pal.k||"#1f4fb4", dupatta:"#4f7fe0"})}
+      ${place(122, .84, {kurta:true, beard:true, turban:"#e99ab2", skin:"#d9a580", top:pal.c||"#1f4fb4", bottom:"#f6f2e8"})}`; break;
+    case "fig-family": b = `${disc()}
+      ${place(64, .82, {beard:true, skin:"#d39a72", top:"#3a3f4a", bottom:"#8a6a44"})}
+      ${place(136, .78, {f:true, hair:"long", bindi:true, skin:"#e6b994", top:"#b3202b", bottom:"#b3202b", dupatta:"#d63a44"})}
+      ${place(100, .5, {f:true, hair:"long", skin:"#e8bd98", top:"#ec9fb6", bottom:"#1d1612", shoe:"#f6f2e8"})}`; break;
+    case "fig-solo": b = `${disc()}
+      ${place(100, .86, {dress:true, hair:"long", skin:"#e8bd98", top:"#f1dc8e", shoe:"#f6f2e8"})}`; break;
+    case "memorial": b = `
+      <rect x="28" y="10" width="144" height="182" rx="4" fill="#7a0f1c"/>
+      <rect x="28" y="10" width="144" height="182" rx="4" fill="${S}" opacity=".6"/>
+      ${[[52,60],[148,60],[52,120],[148,120]].map(([x,y])=>`<path d="M${x} ${y}c-8 10-8 22 0 34c8-12 8-24 0-34z" fill="none" stroke="#e2b450" stroke-width="2"/>`).join("")}
+      <g transform="translate(45 50) scale(.55)">${bustG("#cfe0f5","#d9a580")}</g>
+      ${range(0,8,1).map(i=>{const t=i/8;const lx=91+(100-91)*t, rx=109-(109-100)*t, y=110+30*t;const c=i%2?"#f6f2e8":"#c8102e";return `<circle cx="${lx.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${c}"/><circle cx="${rx.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${c}"/>`}).join("")}
+      ${[[36,18],[164,18],[36,150],[164,150],[60,14],[140,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#c8102e"/><circle cx="${x+7}" cy="${y+5}" r="5" fill="#f6f2e8"/><circle cx="${x-6}" cy="${y+6}" r="4.5" fill="#c8102e"/><circle cx="${x+1}" cy="${y+10}" r="3" fill="#3f7a35"/>`).join("")}
+      <rect x="54" y="160" width="92" height="18" rx="2" fill="#1d1612" stroke="${gold}" stroke-width="1.2"/>
+      <text x="100" y="173" text-anchor="middle" font-family="'Tiro Devanagari Hindi',serif" font-size="9" fill="${gold}">हमेशा हमारे दिल में ♡</text>
+      <rect x="28" y="10" width="144" height="182" rx="4" fill="none" stroke="#e2b450" stroke-width="4"/>
+      ${range(0,14,1).map(i=>`<circle cx="30" cy="${14+i*13}" r="1.3" fill="#fff6cc"/><circle cx="170" cy="${14+i*13}" r="1.3" fill="#fff6cc"/>`).join("")}
+      <path d="M40 10L80 10L40 120Z" fill="#fff" opacity=".1"/><path d="M150 192L172 150L172 192Z" fill="#fff" opacity=".08"/>`; break;
     case "bust": b = `${sh(60,186)}${bustG(pal.c, pal.k)}`; break;
     case "bustrow": b = `<ellipse cx="100" cy="190" rx="94" ry="7" fill="#1a0a05" opacity=".18"/>
       <g transform="translate(-10 103) scale(.5)">${bustG("#e98a3a","#a86b48")}</g>
@@ -1147,7 +1221,8 @@ const TYPE_MSG = {
   solo:"Hello! I'd like a personalized solo 3D miniature made from my photo.",
   couple:"Hello! I'd like a personalized couple 3D miniature made from our photos.",
   family:"Hello! I'd like a personalized family 3D miniature made from our photos.",
-  pet:"Hello! I'd like a personalized 3D miniature of my pet made from photos."
+  pet:"Hello! I'd like a personalized 3D miniature of my pet made from photos.",
+  tribute:"Hello! I'd like a memorial tribute statue of a loved one, made from photos."
 };
 document.querySelectorAll("[data-type]").forEach(a=>a.href = wa(TYPE_MSG[a.dataset.type] + " Please share product details, prices, and delivery information."));
 $("#bustLink").href = wa("Hello! I'd like a custom 3D model made from my photo. I'll send the photos here. Please share product details, prices, and delivery information.");
@@ -1232,7 +1307,7 @@ const catGrid = $("#catGrid");
 catGrid.innerHTML = CATS.map(c=>{
   const n = PRODUCTS.filter(p=>p.cats.includes(c.id)).length;
   const feature = c.id === "3d-models";
-  const countLabel = feature ? "Solo · Couple · Family · Pets" : `${n} gift${n===1?"":"s"}`;
+  const countLabel = feature ? "Couple · Family · Solo · Pets · Tribute" : `${n} gift${n===1?"":"s"}`;
   return `<button class="cat tilt${feature?" cat-feature":""}" type="button" data-cat="${c.id}">${artBox(c)}${feature?`<span class="new-badge">New</span>`:""}<span class="cat-body"><h3>${esc(c.name)}</h3><span>${countLabel}<i>Browse →</i></span></span></button>`;
 }).join("");
 catGrid.querySelectorAll(".cat").forEach(el=>bindTilt(el, 12));
