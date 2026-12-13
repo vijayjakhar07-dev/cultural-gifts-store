@@ -151,6 +151,14 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
 .bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
 .work-show{display:grid;gap:12px;min-width:0}
+.designs{background:var(--cream-2)}
+.designs-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.design{position:relative;padding:0;border:0;border-radius:18px;overflow:hidden;background:#e9e2d6;aspect-ratio:5/7;cursor:pointer;box-shadow:0 18px 30px -22px rgba(54,8,15,.6)}
+.design img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.design:hover img{transform:scale(1.05)}
+.design span{position:absolute;left:8px;top:8px;z-index:2;font-size:.72rem;font-weight:600;background:rgba(255,250,241,.92);color:var(--maroon);padding:.2rem .6rem;border-radius:999px}
+@media (max-width:1100px){.designs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.designs-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .work-main{margin:0;position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#e9e2d6;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
 .work-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:workIn .6s ease}
 @keyframes workIn{from{opacity:.35}}
@@ -443,6 +451,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
         <li><a href="#home">Home</a></li>
         <li><a href="#categories">Categories</a></li>
         <li><a href="#custom-3d">3D Models</a></li>
+        <li><a href="#designs">Designs</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#shipping">Shipping</a></li>
         <li><a href="#about">About Us</a></li>
@@ -461,6 +470,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
         <li><a href="#home">Home</a></li>
         <li><a href="#categories">Categories</a></li>
         <li><a href="#custom-3d">Custom 3D Models</a></li>
+        <li><a href="#designs">Design Gallery</a></li>
         <li><a href="#shop">Shop</a></li>
         <li><a href="#shipping">Shipping Information</a></li>
         <li><a href="#about">About Us</a></li>
@@ -549,6 +559,17 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       </ol>
       <div><a class="btn btn-gold" id="bustLink" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Send your photo on WhatsApp</a></div>
     </div>
+  </div>
+</section>
+
+<section class="sec designs" id="designs" aria-labelledby="designs-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Design gallery</p>
+      <h2 id="designs-title">Pick a style for your figurine</h2>
+      <p>Couples, weddings, families, parents and kids, all on a clear acrylic base. Tap a design you like and send it to us on WhatsApp. We make your figurine from your own photos, outfits and pose.</p>
+    </div>
+    <div class="designs-grid" id="designsGrid"></div>
   </div>
 </section>
 
@@ -1380,6 +1401,37 @@ function render(){
 }
 grid.addEventListener("click", e=>{ const v = e.target.closest("[data-view]"); if(v) openModal(v.dataset.view); });
 render();
+
+/* Design gallery: one entry per design image in images/designs/ */
+const DESIGNS = [
+  ["01","Couple in a navy shirt and yellow suit"],
+  ["02","Couple with their toddler, maroon kurta and cream suit"],
+  ["03","Couple in a black shirt and red anarkali"],
+  ["04","Couple in a white bandhgala and blue silk saree"],
+  ["05","Couple in an olive shirt and pink dress"],
+  ["06","Couple in a white shirt and green floral dress"],
+  ["07","Bride and groom in sherwani and red lehenga"],
+  ["08","Couple in a brown shirt and peach dress"],
+  ["09","Grandparents in a kurta and green saree"],
+  ["10","Father and daughter with her teddy bear"],
+  ["11","Couple in a blue sherwani and orange lehenga"],
+  ["12","New parents with their newborn baby"],
+  ["13","Sikh couple in a blazer and magenta suit"],
+  ["14","Mother and son, purple saree and formal shirt"],
+  ["15","Couple in a mustard jacket and white dress"],
+  ["16","Grandmother, mother and daughter together"],
+  ["17","South Indian wedding couple in veshti and silk saree"],
+  ["18","Family of four with a baby and a little girl"]
+].map(([n, cap]) => ({
+  id:`design-${n}`, n, name:`Design ${n} · ${cap}`, short:`Design ${n}`, cats:["3d-models"], price:null,
+  img:`images/designs/design-${n}.jpg`, fit:"contain", pal:{b1:"#efe9e1",b2:"#cfc6b8"},
+  desc:`${cap}, as a full-body figurine on a clear acrylic base. Send us your own photos and we make your figurine in this style.`,
+  specs:[["Style",`Design ${n}`],["Made from","Your own photos"],["Base","Clear acrylic, name engraved"],["Size & price","Shared on WhatsApp"]]
+}));
+DESIGNS.forEach(d => { byId[d.id] = d; });
+$("#designsGrid").innerHTML = DESIGNS.map(d=>`<button class="design tilt" type="button" data-view="${d.id}" aria-label="${esc(d.name)}"><img src="${d.img}" alt="${esc(d.name)}" loading="lazy"><span>Design ${d.n}</span></button>`).join("");
+$("#designsGrid").addEventListener("click", e=>{ const b = e.target.closest("[data-view]"); if(b) openModal(b.dataset.view); });
+document.querySelectorAll("#designsGrid .design").forEach(el=>bindTilt(el, 8));
 
 /* About collage + Instagram */
 $("#collage").insertAdjacentHTML("afterbegin", [byId.kathputli, {name:"Bagru hand block printing", img:"images/block.jpg", pal:{b1:"#f4ece0",b2:"#d3c0a2"}}, byId["blue-vase"]].map((p,i)=>artBox(p, "c"+(i+1))).join(""));
