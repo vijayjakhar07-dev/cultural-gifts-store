@@ -155,7 +155,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .work-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:workIn .6s ease}
 @keyframes workIn{from{opacity:.35}}
 .work-main figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:.78rem;color:#3a2a22;background:rgba(255,250,241,.92);padding:.35rem .75rem;border-radius:999px}
-.work-thumbs{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.work-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .work-thumbs button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:none;cursor:pointer;opacity:.6;transition:opacity .2s,border-color .2s}
 .work-thumbs button:hover{opacity:1}
 .work-thumbs button[aria-pressed="true"]{border-color:var(--gold-lt);opacity:1}
@@ -166,7 +166,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .m-thumbs button{width:54px;height:54px;padding:0;border-radius:10px;overflow:hidden;border:2px solid rgba(255,255,255,.75);background:#fff;opacity:.75;cursor:pointer}
 .m-thumbs button[aria-pressed="true"]{border-color:var(--gold);opacity:1}
 .m-thumbs img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-@media (max-width:640px){.work-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:640px){.work-thumbs{gap:6px}}
 .bust-real{margin:0;position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
 .bust-real img{width:100%;height:auto;display:block}
 .ex-chip{position:absolute;left:12px;bottom:12px;z-index:3;font-size:.72rem;background:rgba(255,250,241,.92);color:#3a2a22;padding:.3rem .65rem;border-radius:999px}
@@ -826,7 +826,7 @@ const PRODUCTS = [
    desc:"A life-like bust of a parent, grandparent or guru, with true skin tones, clothing and details such as a tilak or mala. Available with a glass display case.",
    specs:[["Type","Portrait bust"],["Made from","Clear photos (front and side)"],["Display","Stand or glass display case"],["Size & price","Shared on WhatsApp"]]}),
   FIG({id:"3d-tribute", name:"Memorial Tribute Statue in LED Glass Case", short:"Tribute Statue", cats:["3d-models","personalized"], pos:"50% 35%",
-   gallery:["memorial-showcase"],
+   gallery:["memorial-showcase","memorial-closeup"],
    desc:"A lifelike statue of a loved one, set in a lit glass case with flowers and a Hindi or English message such as “हमेशा हमारे दिल में”. A respectful tribute for the home.",
    specs:[["Type","Statue in glass case"],["Made from","Clear photos of your loved one"],["Case","LED-lit glass, message plaque"],["Size & price","Shared on WhatsApp"]]}),
   {id:"3d-pet", name:"Custom 3D Pet Miniature", short:"3D Pet", cats:["3d-models","personalized"], price:null, motif:"pet",
@@ -1387,12 +1387,21 @@ $("#collage").insertAdjacentHTML("afterbegin", [byId.kathputli, {name:"Bagru han
 const WORK = [
   ["couple-traditional","Couple figurine in blue Punjabi outfits on a clear acrylic base","50% 35%"],
   ["couple-traditional-back","Back view of the same figurine, with painted hair and dupatta","50% 35%"],
-  ["family-four","Family figurine: parents with a toddler and a daughter","50% 35%"],
+  ["couple-punjabi","Couple figurine: teal suit with chooda, checked shirt and pink turban","50% 30%"],
   ["couple-wedding","Couple figurine in traditional wedding outfits","50% 30%"],
-  ["bust-elder","Realistic portrait bust with tilak and folded hands","50% 30%"],
-  ["memorial-showcase","Memorial statue in a lit glass case with flowers","50% 40%"],
+  ["couple-white-blue","Couple figurine in white and blue outfits","50% 35%"],
+  ["couple-modern","Couple figurine in a green shirt and blue dress","50% 30%"],
+  ["couple-pink","Couple figurine back to back in pink suit and sunglasses","50% 35%"],
+  ["couple-saree","Laughing couple figurine with a black-and-white saree","50% 30%"],
+  ["family-four","Family figurine: parents with a toddler and a daughter","50% 35%"],
+  ["family-baby","Family figurine of a couple taking a selfie with their baby","50% 30%"],
+  ["family-mother","Family figurine of a mother seated between her two sons","50% 40%"],
   ["solo-yellow","Solo figurine in a yellow summer dress","50% 35%"],
-  ["couple-white-blue","Couple figurine in white and blue outfits","50% 35%"]
+  ["solo-white","Solo figurine in a white sweater with long hair","50% 30%"],
+  ["bust-elder","Realistic portrait bust with tilak and folded hands","50% 30%"],
+  ["bust-saree-case","Portrait bust in a purple saree inside a glass case","50% 40%"],
+  ["memorial-showcase","Memorial statue in a lit glass case with flowers","50% 40%"],
+  ["memorial-closeup","Close-up of the memorial statue with garland and message plaque","50% 30%"]
 ];
 (function(){
   const main = $("#workMain"), thumbs = $("#workThumbs"); let cur = 0, timer = null;
