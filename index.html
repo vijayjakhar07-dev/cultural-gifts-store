@@ -151,8 +151,8 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
 .bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
 .work-show{display:grid;gap:12px;min-width:0}
-.work-main{margin:0;position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#e9e2d6;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
-.work-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:workIn .6s ease}
+.work-main{margin:0;position:relative;aspect-ratio:3/4;border-radius:28px;overflow:hidden;background:#e9e2d6;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.work-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:workIn .6s ease}
 @keyframes workIn{from{opacity:.35}}
 .work-main figcaption{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);font-size:.78rem;color:#3a2a22;background:rgba(255,250,241,.92);padding:.35rem .75rem;border-radius:999px}
 .work-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
@@ -803,7 +803,7 @@ const CATS = [
 
 /* Sample catalogue: replace names, prices and details with your real stock. */
 /* Personalized 3D figurines: photos of our own work in images/3d/. The first photo in "gallery" is the main one. */
-const FIG = o => ({price:null, pal:{b1:"#efe9e1",b2:"#cfc6b8"}, pos:"50% 30%", ...o, img:`images/3d/${o.gallery[0]}.jpg`});
+const FIG = o => ({price:null, pal:{b1:"#efe9e1",b2:"#cfc6b8"}, pos:"50% 30%", fit:"contain", ...o, img:`images/3d/${o.gallery[0]}.jpg`});
 const PRODUCTS = [
   FIG({id:"3d-couple", name:"Couple Figurine – Traditional Outfits", short:"Couple Figurine", cats:["3d-models","wedding","personalized"],
    gallery:["couple-traditional","couple-traditional-back","couple-punjabi","couple-wedding"],
@@ -1215,7 +1215,7 @@ function art(motif, pal, label){
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${defs}${b}</svg>`;
 }
 function artBox(item, extraClass=""){
-  const visual = item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy" style="object-position:${item.pos || "50% 50%"}">` : art(item.motif, item.pal, item.name);
+  const visual = item.img ? `<img src="${item.img}" alt="${item.name}" loading="lazy" style="object-position:${item.pos || "50% 50%"};object-fit:${item.fit || "cover"}">` : art(item.motif, item.pal, item.name);
   return `<div class="art ${extraClass}" style="--b1:${item.pal.b1};--b2:${item.pal.b2}">${visual}</div>`;
 }
 
