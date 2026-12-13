@@ -150,7 +150,11 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust{background:radial-gradient(700px 420px at 15% 20%,rgba(201,150,46,.2),transparent 60%),linear-gradient(150deg,#4a0e19,#2a060c);color:var(--cream);overflow:hidden}
 .bust-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);align-items:center}
 .bust-photo{border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
-.bust-line{display:flex;align-items:flex-end;gap:1.5%;padding:48px 22px 0;aspect-ratio:4/3;background:linear-gradient(180deg,#f4ece0 0%,#e9dcc6 74%,#b98a57 74%,#9c6d3f 100%)}
+.bust-visual{display:grid;gap:14px;min-width:0}
+.bust-real{margin:0;position:relative;border-radius:28px;overflow:hidden;border:1px solid rgba(236,205,126,.35);box-shadow:0 50px 80px -40px rgba(0,0,0,.8)}
+.bust-real img{width:100%;height:auto;display:block}
+.ex-chip{position:absolute;left:12px;bottom:12px;z-index:3;font-size:.72rem;background:rgba(255,250,241,.92);color:#3a2a22;padding:.3rem .65rem;border-radius:999px}
+.bust-line{display:flex;align-items:flex-end;gap:1.5%;padding:40px 22px 0;aspect-ratio:16/9;background:linear-gradient(180deg,#f4ece0 0%,#e9dcc6 74%,#b98a57 74%,#9c6d3f 100%)}
 .bust-line figure{margin:0 0 5%;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .bust-line figcaption{background:#fffaf1;color:var(--maroon);font-size:.78rem;font-weight:500;padding:.2rem .5rem;border-radius:5px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
 .bust-line svg{width:100%;height:auto;display:block}
@@ -490,7 +494,10 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 <section class="sec bust" id="custom-3d" aria-labelledby="bust-title">
   <div class="wrap bust-grid">
-    <div class="bust-photo bust-line" id="bustLine" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes, with a rotatable sample 3D scan"></div>
+    <div class="bust-visual">
+      <figure class="bust-real tilt"><img src="images/fig-couple-2.jpg" alt="Example of a full-colour 3D-printed couple figurine on a round base, next to a lemon for scale" width="1000" height="750" loading="lazy"><span class="ex-chip">Example photo · real 3D-printed figurine</span></figure>
+      <div class="bust-photo bust-line" id="bustLine" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes, with a rotatable sample 3D scan"></div>
+    </div>
     <div class="bust-copy">
       <p class="eyebrow">New · Personalized 3D miniatures</p>
       <h2 id="bust-title">Your photo, made into a 3D model</h2>
@@ -740,6 +747,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
       <ul class="specs" id="m-specs"></ul>
       <a class="btn btn-wa" id="m-wa" href="https://wa.me/918619188115" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg>Book Now on WhatsApp</a>
       <p class="form-note">Final price, availability and delivery are confirmed on WhatsApp.</p>
+      <p class="form-note" id="m-ex" hidden>The photo is an example of a real 3D-printed figurine, not our own work. Yours is made from your photos.</p>
     </div>
   </div>
 </div>
@@ -764,7 +772,7 @@ const CONFIG = {
    Products without img show their illustrated render. */
 
 const CATS = [
-  {id:"3d-models",    name:"Custom 3D Models",             motif:"fig-couple", pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"}},
+  {id:"3d-models",    name:"Custom 3D Models",             img:"images/fig-couple-1.jpg", motif:"fig-couple", pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"}},
   {id:"traditional", name:"Traditional Indian Gifts",     img:"images/diya.jpg", motif:"diya",      pal:{b1:"#f6dcc0",b2:"#d98f62",c:"#b4532a",k:"#f0cf7a"}},
   {id:"rajasthani",   name:"Rajasthani Handicrafts",       img:"images/kathputli.jpg", motif:"puppet",    pal:{b1:"#fde3a7",b2:"#e3a13a",c:"#7a1f2b",k:"#d4372c"}},
   {id:"spiritual",    name:"Spiritual & Religious Gifts",  img:"images/brasslamp.jpg", motif:"kalash",    pal:{b1:"#fff4dc",b2:"#e8c486",k:"#c0272d"}},
@@ -786,7 +794,7 @@ const BUST = (size, desc) => ({
   specs:[["Height",`${size} inch, with base`],["Made from","Your clear photos"],["Base","Black stand, name on request"],["Price","Shared on WhatsApp"]]
 });
 const PRODUCTS = [
-  {id:"3d-couple", name:"Custom 3D Couple Figurine", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, motif:"fig-couple",
+  {id:"3d-couple", name:"Custom 3D Couple Figurine", short:"3D Couple", cats:["3d-models","personalized","wedding"], price:null, img:"images/fig-couple-1.jpg", example:true, motif:"fig-couple",
    pal:{b1:"#eef0f2",b2:"#c9ccd1",c:"#1f4fb4",k:"#1f4fb4"},
    desc:"The two of you as a full-body 3D figurine, made from your photos, in your own outfits and pose, on a clear acrylic base. A gift for weddings, anniversaries and Valentine's Day.",
    specs:[["Type","Full-body couple figurine"],["Made from","Clear photos of both"],["Base","Clear acrylic, name engraving on request"],["Size & price","Shared on WhatsApp"]]},
@@ -888,6 +896,8 @@ const CREDITS = [
   ["brasslamp.jpg","Kamatchi Vilakku","Saral Shots","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Kamatchi_Vilakku.jpg"],
   ["block.jpg","Hand-carved teak wood printing block used in Bagru Rajasthan","Blockprint","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Hand-carved_teak_wood_printing_block_used_in_Bagru_Rajasthan.jpg"],
   ["channapatna.jpg","Finished Channapatna toys","KartikMistry","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg"],
+  ["fig-couple-1.jpg","3D selfie in 1:20 scale as received from Shapeways (example 3D-printed figurine)","Fred Hsu","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:3D_selfie_in_1-20_scale_as_received_from_Shapeways,_the_printer_company_for_Madurodam%27s_Fantasitron_IMG_4557_FRD.jpg"],
+  ["fig-couple-2.jpg","3D Selfie in 1:20 scale scanned at Madurodam and printed by Shapeways (example 3D-printed figurine)","Fred Hsu","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:3D_Selfie_in_1_20_scale_scanned_at_Madurodam_and_printed_by_Shapeways_IMG_4824_FRD.jpg"],
   ["head.glb","Infinite, 3D Head Scan (sample 3D model)","Lee Perry-Smith, Infinite Realities","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/","https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf/LeePerrySmith"]
 ];
 const CRAFTS = ["Custom 3D Portrait Busts","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
@@ -1267,7 +1277,7 @@ $("#marquee").innerHTML = [...CRAFTS, ...CRAFTS].map(c=>`<span>${c}</span>`).joi
 (function(){
   const ring = $("#ring"), stage = $("#stage");
   const items = HERO_IDS.map(id=>byId[id]);
-  ring.innerHTML = items.map(p=>`<div class="ring-item"><button class="ring-card" type="button" data-view="${p.id}">${artBox(p)}<span class="cap"><b>${esc(p.short || p.name.split(" ").slice(-2).join(" "))}</b>${p.price ? inr(p.price) : "Made from your photo"}</span></button></div>`).join("");
+  ring.innerHTML = items.map(p=>`<div class="ring-item"><button class="ring-card" type="button" data-view="${p.id}">${artBox(p)}<span class="cap"><b>${esc(p.short || p.name.split(" ").slice(-2).join(" "))}</b>${p.price ? inr(p.price) : (p.example ? "Example photo" : "Made from your photo")}</span></button></div>`).join("");
   const els = [...ring.children], n = els.length;
   let angle = 0, R = 260, tilt = -6, tiltT = -6, dragging = false, startX = 0, startA = 0, moved = 0, hover = false;
   const measure = () => { R = Math.min(290, stage.clientWidth * .40); };
@@ -1342,7 +1352,7 @@ function render(){
   }
   grid.innerHTML = list.map(p=>`
     <article class="pcard tilt">
-      <div data-view="${p.id}" style="position:relative">${artBox(p)}<span class="ptag">${esc(catName(p.cats[0]))}</span></div>
+      <div data-view="${p.id}" style="position:relative">${artBox(p)}<span class="ptag">${esc(catName(p.cats[0]))}</span>${p.example?`<span class="ex-chip">Example photo</span>`:""}</div>
       <div class="pbody">
         <h3>${esc(p.name)}</h3>
         <p class="pdesc">${esc(p.desc)}</p>
@@ -1453,6 +1463,7 @@ function openModal(id){
   $("#m-desc").textContent = p.desc;
   $("#m-specs").innerHTML = p.specs.map(([k,v])=>`<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("");
   $("#m-wa").href = wa(productMsg(p));
+  $("#m-ex").hidden = !p.example;
   modal.hidden = false; document.body.style.overflow = "hidden";
   modal.querySelector(".modal-close").focus();
 }
