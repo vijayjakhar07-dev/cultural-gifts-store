@@ -154,6 +154,14 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 .bust-line figure{margin:0 0 5%;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
 .bust-line figcaption{background:#fffaf1;color:var(--maroon);font-size:.78rem;font-weight:500;padding:.2rem .5rem;border-radius:5px;white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
 .bust-line svg{width:100%;height:auto;display:block}
+.bust-line{position:relative}
+.viewer3d{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .8s;background:radial-gradient(90% 80% at 50% 30%,#f8f4ee,#dcd6ce 68%,#beb7ad);touch-action:pan-y;cursor:grab}
+.viewer3d:active{cursor:grabbing}
+.viewer3d.ready{opacity:1}
+.viewer3d canvas{width:100%;height:100%;display:block}
+.viewer-label{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.74rem;color:#3a2a22;opacity:0;transition:opacity .8s;pointer-events:none}
+.viewer-label.ready{opacity:1}
+.viewer-label span{background:rgba(255,250,241,.88);padding:.3rem .65rem;border-radius:999px}
 .credits{margin-top:36px;font-size:.84rem}
 .credits summary{cursor:pointer;color:var(--gold-lt)}
 .credits p{margin-top:10px}
@@ -477,7 +485,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
 
 <section class="sec bust" id="custom-3d" aria-labelledby="bust-title">
   <div class="wrap bust-grid">
-    <div class="bust-photo bust-line tilt" id="bustLine" role="img" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes"></div>
+    <div class="bust-photo bust-line" id="bustLine" aria-label="Custom 3D busts in 24, 20, 16, 12 and 8 inch sizes, with a rotatable sample 3D scan"></div>
     <div class="bust-copy">
       <p class="eyebrow">New · Custom 3D models</p>
       <h2 id="bust-title">Your photo, made into a 3D model</h2>
@@ -697,7 +705,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 8px)}
         </ul>
       </div>
     </div>
-    <details class="credits"><summary>Photo credits</summary><p>Product photos from Wikimedia Commons, resized and cropped, used under the licences listed.</p><ul id="credits"></ul></details>
+    <details class="credits"><summary>Photo &amp; 3D credits</summary><p>Product photos from Wikimedia Commons (resized and cropped) and a sample 3D head scan, used under the licences listed.</p><ul id="credits"></ul></details>
     <div class="foot-bottom"><span>© <span id="yr">2026</span> <span data-store-name>Kalaa Virasat</span>. All rights reserved.</span><span>Handcrafted heritage · Delivered across India</span></div>
   </div>
 </footer>
@@ -844,7 +852,8 @@ const CREDITS = [
   ["radhakrishna.jpg","Painting of Radha Krishna","Sachinyadav99990","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:PAINTING_OF_RADHA_KRISHNA.jpg"],
   ["brasslamp.jpg","Kamatchi Vilakku","Saral Shots","CC0","https://creativecommons.org/publicdomain/zero/1.0/","https://commons.wikimedia.org/wiki/File:Kamatchi_Vilakku.jpg"],
   ["block.jpg","Hand-carved teak wood printing block used in Bagru Rajasthan","Blockprint","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Hand-carved_teak_wood_printing_block_used_in_Bagru_Rajasthan.jpg"],
-  ["channapatna.jpg","Finished Channapatna toys","KartikMistry","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg"]
+  ["channapatna.jpg","Finished Channapatna toys","KartikMistry","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Finished_Channapatna_toys.jpg"],
+  ["head.glb","Infinite, 3D Head Scan (sample 3D model)","Lee Perry-Smith, Infinite Realities","CC BY 3.0","https://creativecommons.org/licenses/by/3.0/","https://github.com/mrdoob/three.js/tree/r160/examples/models/gltf/LeePerrySmith"]
 ];
 const CRAFTS = ["Custom 3D Portrait Busts","Jaipur Blue Pottery","Kathputli Puppetry","Moradabad Brass","Sanganeri Block Print","Mughal Miniatures","Terracotta Diyas","Mirror Work","Sheesham Wood Carving","Enamel Meenakari","Cane Weaving"];
 
@@ -1227,6 +1236,82 @@ render();
 /* About collage + Instagram */
 $("#collage").insertAdjacentHTML("afterbegin", [byId.kathputli, {name:"Bagru hand block printing", img:"images/block.jpg", pal:{b1:"#f4ece0",b2:"#d3c0a2"}}, byId["blue-vase"]].map((p,i)=>artBox(p, "c"+(i+1))).join(""));
 $("#bustLine").innerHTML = [24,20,16,12,8].map(s=>`<figure style="flex:${s}"><figcaption>${s} inch</figcaption>${art("bust", byId["bust-"+s].pal, s+" inch bust")}</figure>`).join("");
+/* Live 3D viewer: sample head scan (models/head, CC BY 3.0). Loads only when the section is near the screen.
+   To show your own work, export a .glb and replace models/head/head.glb (and its textures). */
+(function(){
+  const host = $("#bustLine");
+  if(!host || !window.WebGLRenderingContext) return;
+  const CDN = "https://cdn.jsdelivr.net/npm/three@0.147.0/";
+  const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  let started = false;
+  async function start(){
+    if(started) return; started = true;
+    try { await load(CDN + "build/three.min.js"); await load(CDN + "examples/js/loaders/GLTFLoader.js"); build(); }
+    catch(e){ /* scripts blocked or offline: the drawn lineup stays */ }
+  }
+  if("IntersectionObserver" in window){
+    const io = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)){ io.disconnect(); start(); } }, {rootMargin:"400px"});
+    io.observe(host);
+  } else start();
+
+  function build(){
+    const wrap = document.createElement("div"); wrap.className = "viewer3d";
+    const label = document.createElement("div"); label.className = "viewer-label";
+    label.innerHTML = `<span>Sample 3D scan · drag to rotate</span><span>Scan: Lee Perry-Smith, CC BY 3.0</span>`;
+    host.append(wrap, label);
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({antialias:true, alpha:true}); }
+    catch(e){ wrap.remove(); label.remove(); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    wrap.appendChild(renderer.domElement);
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(30, 4/3, 0.01, 1000);
+    scene.add(new THREE.HemisphereLight(0xfff4e6, 0x4a3c34, 0.85));
+    const key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(3, 4, 5); scene.add(key);
+    const rim = new THREE.DirectionalLight(0xffd59a, 0.9); rim.position.set(-4, 2, -4); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xc9d8ff, 0.35); fill.position.set(-5, 0, 3); scene.add(fill);
+    const tl = new THREE.TextureLoader();
+    const map = tl.load("models/head/head-color.jpg"); map.encoding = THREE.sRGBEncoding;
+    const normalMap = tl.load("models/head/head-normal.jpg");
+    const pivot = new THREE.Group(); scene.add(pivot);
+
+    function resize(){
+      const r = wrap.getBoundingClientRect(); if(!r.width || !r.height) return;
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+    }
+    if("ResizeObserver" in window) new ResizeObserver(resize).observe(wrap); else addEventListener("resize", resize);
+
+    new THREE.GLTFLoader().load("models/head/head.glb", gltf => {
+      let mesh = null; gltf.scene.traverse(o => { if(!mesh && o.isMesh) mesh = o; });
+      if(!mesh){ wrap.remove(); label.remove(); return; }
+      mesh.material = new THREE.MeshStandardMaterial({map, normalMap, roughness:.6, metalness:0});
+      const obj = gltf.scene;
+      const box = new THREE.Box3().setFromObject(obj);
+      const size = box.getSize(new THREE.Vector3()), center = box.getCenter(new THREE.Vector3());
+      obj.position.sub(center); pivot.add(obj);
+      const h = Math.max(size.x, size.y, size.z);
+      camera.position.set(0, h * .06, h * 2.5); camera.lookAt(0, 0, 0);
+      resize(); wrap.classList.add("ready"); label.classList.add("ready");
+    }, undefined, () => { wrap.remove(); label.remove(); });
+
+    let t = 0, offset = 0, dragging = false, lastX = 0, visible = true;
+    wrap.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; try { wrap.setPointerCapture(e.pointerId); } catch(_){} });
+    wrap.addEventListener("pointermove", e => { if(!dragging) return; offset = Math.max(-1.5, Math.min(1.5, offset + (e.clientX - lastX) * .01)); lastX = e.clientX; });
+    const end = () => { dragging = false; };
+    wrap.addEventListener("pointerup", end); wrap.addEventListener("pointercancel", end); wrap.addEventListener("lostpointercapture", end);
+    if("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(wrap);
+    (function loop(){
+      requestAnimationFrame(loop);
+      if(!visible) return;
+      if(!dragging){ if(!reduceMotion) t += .008; offset *= .97; }
+      pivot.rotation.y = Math.sin(t) * .8 + offset;
+      pivot.rotation.x = .04;
+      renderer.render(scene, camera);
+    })();
+  }
+})();
 $("#credits").innerHTML = CREDITS.map(([f,t,a,l,lu,pg])=>`<li><a href="${pg}" target="_blank" rel="noopener">${esc(t)}</a> by ${esc(a)}, ${lu?`<a href="${lu}" target="_blank" rel="noopener">${l}</a>`:l}</li>`).join("");
 $("#insta").innerHTML = INSTA_IDS.map(id=>{ const p = byId[id]; return `<a href="${CONFIG.instagramUrl}" target="_blank" rel="noopener" aria-label="${esc(p.name)} on Instagram">${artBox(p)}<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span></a>`; }).join("");
 document.querySelectorAll(".why-item, .quote").forEach(el=>bindTilt(el, 6));
